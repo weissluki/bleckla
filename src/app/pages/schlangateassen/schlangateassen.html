@@ -1,0 +1,79 @@
+<main class="bleckl">
+  <header>
+    <button class="header-total left" (click)="openPoints('left')">{{ total('left') }}</button>
+    <div class="header-center">
+      <a routerLink="/" class="menu-link">☰ Schlångate Assn</a>
+      <button class="max-score" (click)="openMax()">{{ maxPoints }}</button>
+      <div class="header-buttons">
+        <button class="action-btn" [class.disabled]="historyStack.length === 0" (click)="undo()">⟲ Zurück</button>
+        <button class="action-btn" (click)="modal = 'reset'">★ Neu</button>
+      </div>
+    </div>
+    <button class="header-total right" (click)="openPoints('right')">{{ total('right') }}</button>
+  </header>
+
+  <div class="content-area">
+    <div class="ui-layer">
+      <div class="column column-left">
+        <button class="interactive-box pbrn-value" (click)="openDirect('left', 'gute')">{{ teamData.left.restPoints > 0 ? '+' + teamData.left.restPoints : '+' }}</button>
+        <button class="interactive-box minus-value" (click)="openDirect('left', 'schlechte')">{{ teamData.left.restPoints < 0 ? teamData.left.restPoints : '-' }}</button>
+      </div>
+      <div class="column column-right">
+        <button class="interactive-box pbrn-value" (click)="openDirect('right', 'gute')">{{ teamData.right.restPoints > 0 ? '+' + teamData.right.restPoints : '+' }}</button>
+        <button class="interactive-box minus-value" (click)="openDirect('right', 'schlechte')">{{ teamData.right.restPoints < 0 ? teamData.right.restPoints : '-' }}</button>
+      </div>
+    </div>
+    <svg class="svg-layer" viewBox="0 0 460 380" preserveAspectRatio="xMidYMid meet">
+      <line class="center-line" x1="230" y1="0" x2="230" y2="380" />
+      <path class="snake-line" d="M 445 60 L 75 60 A 65 65 0 0 0 75 190 L 385 190 A 65 65 0 0 1 385 320 L 15 320" />
+      <rect class="click-zone" x="20" y="15" width="200" height="90" (click)="lineClick('left', 100)" />
+      <rect class="click-zone" x="240" y="15" width="200" height="90" (click)="lineClick('right', 100)" />
+      <rect class="click-zone" x="20" y="145" width="200" height="90" (click)="lineClick('left', 50)" />
+      <rect class="click-zone" x="240" y="145" width="200" height="90" (click)="lineClick('right', 50)" />
+      <rect class="click-zone" x="20" y="275" width="200" height="90" (click)="lineClick('left', 20)" />
+      <rect class="click-zone" x="240" y="275" width="200" height="90" (click)="lineClick('right', 20)" />
+      @for (tick of tickMarks; track $index) {
+        <line [attr.x1]="tick.x1" [attr.y1]="tick.y1" [attr.x2]="tick.x2" [attr.y2]="tick.y2"
+          class="tick-mark" [class.tick-left]="tick.team === 'left'" [class.tick-right]="tick.team === 'right'"
+          [style.stroke-width]="tick.thick ? '4px' : null" />
+      }
+    </svg>
+  </div>
+  <div class="branding-footer" aria-hidden="true">
+    <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+    <span>luki.weiss</span>
+  </div>
+</main>
+
+<div class="modal-overlay" [class.active]="modal === 'punkte'">
+  <div class="modal">
+    <h3 [style.color]="selectedTeam === 'left' ? 'var(--left-ink)' : 'var(--right-ink)'">Punkte für {{ selectedTeam === 'left' ? 'LINKS' : 'RECHTS' }}</h3>
+    <input type="number" [(ngModel)]="modalInput" placeholder="0 - 157" inputmode="numeric" [class.input-error]="inputError" (keydown.enter)="submitPoints()">
+    <div class="modal-buttons"><button class="btn" (click)="modal = null">Zurück</button><button class="btn btn-confirm" (click)="submitPoints()">Eintragen</button></div>
+    <button class="btn btn-matsch" (click)="submitMatsch()">MATSCH (256)</button>
+  </div>
+</div>
+
+<div class="modal-overlay" [class.active]="modal === 'direct'">
+  <div class="modal">
+    <h3 [style.color]="selectedTeam === 'left' ? 'var(--left-ink)' : 'var(--right-ink)'">{{ targetFieldType === 'gute' ? 'Gute' : 'Schlechte' }} für {{ selectedTeam === 'left' ? 'LINKS' : 'RECHTS' }}</h3>
+    <input type="number" [(ngModel)]="directInput" [placeholder]="targetFieldType === 'gute' ? '0 - 157' : '0 - 20'" inputmode="numeric" [class.input-error]="inputError" (keydown.enter)="submitDirect()">
+    <div class="modal-buttons"><button class="btn" (click)="modal = null">Zurück</button><button class="btn btn-confirm" (click)="submitDirect()">Schreiben</button></div>
+  </div>
+</div>
+
+<div class="modal-overlay" [class.active]="modal === 'max'">
+  <div class="modal"><h3>Spielen bis</h3><input type="number" [(ngModel)]="maxInput" inputmode="numeric" (keydown.enter)="submitMax()">
+    <div class="modal-buttons"><button class="btn" (click)="modal = null">Zurück</button><button class="btn btn-confirm" (click)="submitMax()">Speichern</button></div>
+  </div>
+</div>
+
+<div class="modal-overlay" [class.active]="modal === 'reset'">
+  <div class="modal"><h3>Neues Spiel starten?</h3><p>Der aktuelle Spielstand wird dabei komplett gelöscht.</p>
+    <div class="modal-buttons"><button class="btn" (click)="modal = null">Abbrechen</button><button class="btn btn-danger" (click)="reset()">Neustart</button></div>
+  </div>
+</div>
+
+<div class="modal-overlay" [class.active]="winnerMessage !== ''">
+  <div class="modal"><h3 class="winner-title">Sieg!</h3><p class="winner-message">{{ winnerMessage }}</p><button class="btn btn-confirm full" (click)="reset()">Neues Spiel</button></div>
+</div>

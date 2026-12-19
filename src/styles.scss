@@ -1,0 +1,29 @@
+/* You can add global styles to this file, and also import other style files */
+:root {
+  --paper-color: #f7f5ee;
+  --ink-color: #1e293b;
+  --grid-color: #e2e8f0;
+  --accent-color: #851414;
+  --left-ink: #1d4ed8;
+  --right-ink: #b91c1c;
+  --disabled-color: #a18262;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  font-family: 'Courier New', Courier, monospace;
+  background: #d1d5db;
+  color: var(--ink-color);
+  user-select: none;
+  touch-action: manipulation;
+}
+
+button, input { font-family: inherit; }
