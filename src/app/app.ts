@@ -12,7 +12,7 @@ export class App {
 
   constructor() {
     if (!isDevMode() && 'serviceWorker' in navigator) {
-      void navigator.serviceWorker.register('/sw.js');
+      void navigator.serviceWorker.register(new URL('sw.js', document.baseURI));
     }
   }
 }

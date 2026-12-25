@@ -1,5 +1,7 @@
 const CACHE_NAME = 'vinschgerbleckl-angular-v4';
-const ASSETS = ['/', '/manifest.json', '/icon-192.png', '/icon-512.png'];
+const APP_URL = new URL('./', self.registration.scope);
+const ASSETS = ['', 'manifest.json', 'icon-192.png', 'icon-512.png']
+  .map(asset => new URL(asset, APP_URL).href);
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS)));
@@ -23,7 +25,7 @@ self.addEventListener('fetch', event => {
         const copy = response.clone();
         void caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
         return response;
-      }).catch(() => caches.match(event.request).then(cached => cached || caches.match('/')))
+      }).catch(() => caches.match(event.request).then(cached => cached || caches.match(APP_URL.href)))
     );
     return;
   }
