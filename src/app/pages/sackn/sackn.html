@@ -61,7 +61,7 @@
               </div>
               @if (!player.finished) { <button class="btn-add-sack" (click)="addSack($index)">+ Sack</button> }
             </div>
-            @if (player.finished) { <div class="rank-badge">Rang {{ player.rank }}</div> }
+            @if (player.finished) { <div class="rank-badge">{{ player.rank }}.</div> }
           </div>
         }
       </div>
