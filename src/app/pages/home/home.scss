@@ -56,3 +56,12 @@ h1 {
 }
 
 .menu-btn:active { transform: translate(1px, 1px); background: #f8fafc; }
+
+.version-label {
+  position: absolute;
+  right: 14px;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  color: var(--ink-color);
+  font-size: .65rem;
+  opacity: .45;
+}
