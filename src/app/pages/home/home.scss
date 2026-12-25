@@ -56,28 +56,3 @@ h1 {
 }
 
 .menu-btn:active { transform: translate(1px, 1px); background: #f8fafc; }
-
-.branding-footer {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 10px 0 calc(10px + env(safe-area-inset-bottom, 0px));
-  opacity: .55;
-  font-size: .68rem;
-  letter-spacing: .03em;
-  position: absolute;
-  bottom: 4px;
-  width: 100%;
-  pointer-events: none;
-}
-
-.branding-footer svg {
-  width: 10.5px;
-  height: 10.5px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}

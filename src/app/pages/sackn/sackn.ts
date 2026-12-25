@@ -1,13 +1,14 @@
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { BrandingFooter } from '../../shared/branding-footer/branding-footer';
 
 interface Sack { crossed: boolean; }
 interface Player { name: string; ticks: number; sacks: Sack[]; finished: boolean; rank: number; }
 
 @Component({
   selector: 'app-sackn',
-  imports: [RouterLink, FormsModule],
+  imports: [RouterLink, FormsModule, BrandingFooter],
   templateUrl: './sackn.html',
   styleUrl: './sackn.scss',
 })

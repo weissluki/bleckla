@@ -29,8 +29,6 @@ header { display:flex; flex-direction:column; align-items:center; padding:12px; 
 .sack-icon { width:24px; height:24px; cursor:pointer; fill:none; stroke:var(--ink-color); stroke-width:1.8; } .sack-icon.crossed { cursor:default; }
 .btn-add-sack { font-size:.7rem; padding:2px 6px; border:1px dashed #64748b; background:transparent; border-radius:3px; cursor:pointer; color:#64748b; }
 .rank-badge { position:absolute; right:10px; top:35%; font-size:1rem; font-weight:bold; color:var(--accent-color); border:2px solid var(--accent-color); padding:2px 4px; transform:rotate(12deg); background:var(--paper-color); z-index:4; }
-.branding-footer { display:flex; align-items:center; justify-content:center; gap:6px; padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px)); opacity:.55; font-size:.68rem; letter-spacing:.03em; position:absolute; bottom:4px; width:100%; z-index:10; pointer-events:none; }
-.branding-footer svg { width:10.5px; height:10.5px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
 .modal-overlay { position:fixed; inset:0; height:100dvh; background:rgba(0,0,0,.4); z-index:100; display:flex; justify-content:center; align-items:flex-start; padding-top:15vh; opacity:0; pointer-events:none; transition:opacity .15s ease; }
 .modal-overlay.active { opacity:1; pointer-events:auto; }
 .modal { background:var(--paper-color); border:1px solid #cbd5e1; padding:20px; width:85%; max-width:300px; text-align:center; border-radius:4px; box-shadow:5px 5px 20px rgba(0,0,0,.2); }

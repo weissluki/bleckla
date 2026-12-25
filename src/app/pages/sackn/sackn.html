@@ -68,10 +68,7 @@
     }
   </div>
 
-  <div class="branding-footer" aria-hidden="true">
-    <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
-    <span>luki.weiss</span>
-  </div>
+  <app-branding-footer />
 </main>
 
 <div class="modal-overlay" [class.active]="modal === 'reset'"><div class="modal"><h3>Neues Spiel?</h3><p>Aktuelle Striche gehen verloren.</p><div class="modal-buttons"><button class="btn" (click)="modal = null">Nein</button><button class="btn btn-confirm" (click)="reset()">Ja</button></div></div></div>

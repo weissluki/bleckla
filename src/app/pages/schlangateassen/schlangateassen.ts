@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { BrandingFooter } from '../../shared/branding-footer/branding-footer';
 
 type Team = 'left' | 'right';
 type DirectType = 'gute' | 'schlechte';
@@ -23,7 +24,7 @@ interface TickMark {
 
 @Component({
   selector: 'app-schlangateassen',
-  imports: [RouterLink, FormsModule],
+  imports: [RouterLink, FormsModule, BrandingFooter],
   templateUrl: './schlangateassen.html',
   styleUrl: './schlangateassen.scss',
 })
