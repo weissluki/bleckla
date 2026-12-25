@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vinschgerbleckl-0.0.1';
+const CACHE_NAME = 'vinschgerbleckl-0.0.2';
 const APP_URL = new URL('./', self.registration.scope);
 const ASSETS = ['', 'manifest.json', 'icon-192.png', 'icon-512.png']
   .map(asset => new URL(asset, APP_URL).href);
