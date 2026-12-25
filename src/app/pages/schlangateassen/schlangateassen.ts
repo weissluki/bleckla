@@ -130,13 +130,13 @@ export class Schlangateassen {
     (['left', 'right'] as Team[]).forEach(team => {
       const d = this.teamData[team];
       this.renderTicks(team, 60, d.ticks100, previousTicks, animateNewTicks);
-      this.renderTicks(team, 190, d.ticks50, previousTicks, animateNewTicks);
+      this.renderTicks(team, 190, d.ticks50, previousTicks, animateNewTicks, true);
       this.renderTicks(team, 320, d.ticks20, previousTicks, animateNewTicks);
     });
     this.checkWinner();
   }
 
-  private renderTicks(team: Team, y: number, count: number, previousTicks: Map<string, TickMark>, animateNewTicks: boolean): void {
+  private renderTicks(team: Team, y: number, count: number, previousTicks: Map<string, TickMark>, animateNewTicks: boolean, pairAsCrosses = false): void {
     const startX = team === 'left' ? 205 : 255;
     const spacing = team === 'left' ? -9 : 9;
     const bundleSpacing = team === 'left' ? -48 : 48;
@@ -145,6 +145,21 @@ export class Schlangateassen {
       const previous = previousTicks.get(id);
       if (previous) {
         this.tickMarks.push(previous);
+        continue;
+      }
+      if (pairAsCrosses) {
+        const x = startX + Math.floor(i / 2) * (team === 'left' ? -26 : 26);
+        const rising = i % 2 === 0;
+        this.tickMarks.push({
+          id,
+          x1: x - 5,
+          y1: rising ? y + 12 : y - 12,
+          x2: x + 5,
+          y2: rising ? y - 12 : y + 12,
+          team,
+          thick: false,
+          animate: animateNewTicks
+        });
         continue;
       }
       const bundle = Math.floor(i / 5);
