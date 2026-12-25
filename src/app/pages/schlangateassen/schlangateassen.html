@@ -44,7 +44,7 @@
 
 <div class="modal-overlay" [class.active]="modal === 'punkte'">
   <div class="modal">
-    <h3 [style.color]="selectedTeam === 'left' ? 'var(--left-ink)' : 'var(--right-ink)'">Punkte für {{ selectedTeam === 'left' ? 'LINKS' : 'RECHTS' }}</h3>
+    <h3 [style.color]="selectedTeam === 'left' ? 'var(--left-ink)' : 'var(--right-ink)'">Punkte für {{ selectedTeam === 'left' ? 'SCHREIBER' : 'GEGNER' }}</h3>
     <input type="number" [(ngModel)]="modalInput" placeholder="0 - 157" inputmode="numeric" [class.input-error]="inputError" (keydown.enter)="submitPoints()">
     <div class="modal-buttons"><button class="btn" (click)="modal = null">Zurück</button><button class="btn btn-confirm" (click)="submitPoints()">Eintragen</button></div>
     <button class="btn btn-matsch" (click)="submitMatsch()">MATSCH (256)</button>
@@ -53,7 +53,7 @@
 
 <div class="modal-overlay" [class.active]="modal === 'direct'">
   <div class="modal">
-    <h3 [style.color]="selectedTeam === 'left' ? 'var(--left-ink)' : 'var(--right-ink)'">{{ targetFieldType === 'gute' ? 'Gute' : 'Schlechte' }} für {{ selectedTeam === 'left' ? 'LINKS' : 'RECHTS' }}</h3>
+    <h3 [style.color]="selectedTeam === 'left' ? 'var(--left-ink)' : 'var(--right-ink)'">{{ targetFieldType === 'gute' ? 'Gute' : 'Schlechte' }} für {{ selectedTeam === 'left' ? 'SCHREIBER' : 'GEGNER' }}</h3>
     <input type="number" [(ngModel)]="directInput" [placeholder]="targetFieldType === 'gute' ? '0 - 157' : '0 - 20'" inputmode="numeric" [class.input-error]="inputError" (keydown.enter)="submitDirect()">
     <div class="modal-buttons"><button class="btn" (click)="modal = null">Zurück</button><button class="btn btn-confirm" (click)="submitDirect()">Schreiben</button></div>
   </div>
