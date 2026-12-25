@@ -233,8 +233,8 @@ export class Schlangateassen {
   }
 
   private checkWinner(): void {
-    if (this.total('left') >= this.maxPoints) this.winnerMessage = 'Team LINKS gwinnt!';
-    else if (this.total('right') >= this.maxPoints) this.winnerMessage = 'Team RECHTS gwinnt!';
+    if (this.total('left') >= this.maxPoints) this.winnerMessage = 'Schreiber gwinnt!';
+    else if (this.total('right') >= this.maxPoints) this.winnerMessage = 'Gegner gwinnt!';
     else this.winnerMessage = '';
   }
 }
