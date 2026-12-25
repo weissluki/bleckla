@@ -4,7 +4,7 @@
       <button class="action-btn" (click)="openNames()">Namen ✎</button>
       <a routerLink="/" class="menu-link">☰ Watten</a>
       <div class="header-actions">
-        <button class="action-btn" [class.disabled]="historyStack.length === 0" (click)="undo()">⟲ Zurück</button>
+        <button class="action-btn" [class.disabled]="historyStack.length === 0 && selectedTeam === null" (click)="undo()">⟲ Zurück</button>
         <button class="action-btn" (click)="modal = 'reset'">★ Neu</button>
       </div>
     </div>
@@ -40,9 +40,15 @@
             [attr.aria-label]="'Punkte auswählen für ' + teamNames.left" (click)="tapField('left')">
             <span class="round-list">
               @for (round of rounds; track round.id) {
-                <span class="round-entry" [class.empty-score]="round.left === null" [class.negative-score]="round.left !== null && round.left < 0"
-                  [class.drawing-number]="round.animate && round.left !== null" (animationend)="finishRoundAnimation(round.id)">
-                  {{ round.left ?? '–' }}
+                <span class="round-entry" [class.empty-score]="round.left === null" [class.negative-score]="round.left !== null && round.left < 0">
+                  @if (round.left !== null) {
+                    <svg class="handwritten-number" [class.drawing]="round.animate" [attr.viewBox]="'0 0 ' + scoreWidth(round.left) + ' 32'" role="img" [attr.aria-label]="round.left">
+                      @for (stroke of scoreStrokes(round.left); track $index; let last = $last) {
+                        <path [attr.d]="stroke.path" [attr.transform]="'translate(' + stroke.offset + ' 0)'"
+                          [style.animation-delay.ms]="stroke.delayMs" (animationend)="last && finishRoundAnimation(round.id)" />
+                      }
+                    </svg>
+                  } @else { – }
                 </span>
               }
               @if (selectedTeam !== null) {
@@ -56,20 +62,30 @@
                   } @else { – }
                 </span>
               }
-              @if (rounds.length === 0 && selectedTeam === null) {
-                <span class="empty-state">–</span>
-              }
             </span>
-            <span class="team-total" [class.drawing-number]="totalAnimations.left" (animationend)="finishTotalAnimation('left')">{{ score('left') }}</span>
+            <span class="team-total">
+              <svg class="handwritten-number" [class.drawing]="totalAnimations.left" [attr.viewBox]="'0 0 ' + scoreWidth(score('left')) + ' 32'" role="img" [attr.aria-label]="score('left')">
+                @for (stroke of scoreStrokes(score('left')); track $index; let last = $last) {
+                  <path [attr.d]="stroke.path" [attr.transform]="'translate(' + stroke.offset + ' 0)'"
+                    [style.animation-delay.ms]="stroke.delayMs" (animationend)="last && finishTotalAnimation('left')" />
+                }
+              </svg>
+            </span>
           </button>
 
           <button type="button" class="team-field team-right" [class.active]="selectedTeam === 'right'"
             [attr.aria-label]="'Punkte auswählen für ' + teamNames.right" (click)="tapField('right')">
             <span class="round-list">
               @for (round of rounds; track round.id) {
-                <span class="round-entry" [class.empty-score]="round.right === null" [class.negative-score]="round.right !== null && round.right < 0"
-                  [class.drawing-number]="round.animate && round.right !== null" (animationend)="finishRoundAnimation(round.id)">
-                  {{ round.right ?? '–' }}
+                <span class="round-entry" [class.empty-score]="round.right === null" [class.negative-score]="round.right !== null && round.right < 0">
+                  @if (round.right !== null) {
+                    <svg class="handwritten-number" [class.drawing]="round.animate" [attr.viewBox]="'0 0 ' + scoreWidth(round.right) + ' 32'" role="img" [attr.aria-label]="round.right">
+                      @for (stroke of scoreStrokes(round.right); track $index; let last = $last) {
+                        <path [attr.d]="stroke.path" [attr.transform]="'translate(' + stroke.offset + ' 0)'"
+                          [style.animation-delay.ms]="stroke.delayMs" (animationend)="last && finishRoundAnimation(round.id)" />
+                      }
+                    </svg>
+                  } @else { – }
                 </span>
               }
               @if (selectedTeam !== null) {
@@ -83,11 +99,15 @@
                   } @else { – }
                 </span>
               }
-              @if (rounds.length === 0 && selectedTeam === null) {
-                <span class="empty-state">–</span>
-              }
             </span>
-            <span class="team-total" [class.drawing-number]="totalAnimations.right" (animationend)="finishTotalAnimation('right')">{{ score('right') }}</span>
+            <span class="team-total">
+              <svg class="handwritten-number" [class.drawing]="totalAnimations.right" [attr.viewBox]="'0 0 ' + scoreWidth(score('right')) + ' 32'" role="img" [attr.aria-label]="score('right')">
+                @for (stroke of scoreStrokes(score('right')); track $index; let last = $last) {
+                  <path [attr.d]="stroke.path" [attr.transform]="'translate(' + stroke.offset + ' 0)'"
+                    [style.animation-delay.ms]="stroke.delayMs" (animationend)="last && finishTotalAnimation('right')" />
+                }
+              </svg>
+            </span>
           </button>
         </div>
         <svg class="strike-overlay" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">

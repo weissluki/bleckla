@@ -27,6 +27,12 @@ interface StoredWattenRound {
   right: ScoreValue | null;
 }
 
+interface ScoreStroke {
+  path: string;
+  offset: number;
+  delayMs: number;
+}
+
 @Component({
   selector: 'app-watten',
   imports: [RouterLink, FormsModule, BrandingFooter],
@@ -51,6 +57,25 @@ export class Watten {
   nameError = false;
 
   private readonly storageKey = 'watten_game';
+  private readonly numberStrokes: Record<string, readonly string[]> = {
+    '-': ['M 5 16 C 9 15 14 16 19 15'],
+    '0': ['M 17 4 C 11 1 5 5 4 13 C 2 22 6 29 12 29 C 19 29 22 21 20 12 C 19 8 18 5 17 4'],
+    '1': ['M 7 9 C 10 7 13 4 16 3 L 16 29', 'M 10 29 C 13 28 18 29 21 29'],
+    '2': ['M 5 8 C 7 2 17 2 20 7 C 24 13 17 17 12 21 C 9 24 6 26 4 29 L 21 29'],
+    '3': ['M 5 5 C 11 2 19 3 19 9 C 19 13 15 15 10 16 C 16 15 21 18 20 24 C 18 31 8 31 4 26'],
+    '4': ['M 17 29 L 17 3 L 3 19', 'M 3 19 L 22 19'],
+    '5': ['M 20 4 L 6 4 L 5 14', 'M 5 14 C 10 11 18 12 20 18 C 23 26 15 31 8 28 C 6 27 4 26 3 24'],
+    '6': ['M 19 4 C 11 4 5 10 4 19 C 3 27 9 31 16 28 C 23 25 21 16 14 15 C 9 14 5 17 4 21'],
+    '7': ['M 4 4 L 21 4', 'M 21 4 L 9 29'],
+    '8': [
+      'M 12 15 C 7 15 5 12 5 8 C 5 1 19 1 19 8 C 19 12 16 15 12 15',
+      'M 12 15 C 6 15 3 19 4 24 C 5 32 19 32 20 24 C 21 19 17 15 12 15'
+    ],
+    '9': [
+      'M 17 16 C 13 19 6 17 5 12 C 3 5 9 1 15 4 C 21 7 21 15 18 21',
+      'M 18 21 L 10 29'
+    ],
+  };
   private nextRoundId = 1;
 
   constructor() {
@@ -115,6 +140,12 @@ export class Watten {
   }
 
   undo(): void {
+    if (this.selectedTeam !== null || this.selectedStrokes > 0) {
+      this.selectedTeam = null;
+      this.selectedStrokes = 0;
+      return;
+    }
+
     const previous = this.historyStack.pop();
     if (!previous) return;
     this.rounds = previous.rounds.map(round => ({ ...round, animate: false }));
@@ -128,6 +159,22 @@ export class Watten {
 
   score(team: Team): number {
     return this.rounds.reduce((total, round) => total + (round[team] ?? 0), 0);
+  }
+
+  scoreWidth(value: number): number {
+    return String(value).length * 24;
+  }
+
+  scoreStrokes(value: number): ScoreStroke[] {
+    return Array.from(String(value)).flatMap((character, digitIndex) => {
+      const paths = this.numberStrokes[character];
+      if (!paths) throw new Error(`Unsupported score character: ${character}`);
+      return paths.map((path, strokeIndex) => ({
+        path,
+        offset: digitIndex * 24,
+        delayMs: (digitIndex * 2 + strokeIndex) * 120
+      }));
+    });
   }
 
   tapField(team: Team): void {

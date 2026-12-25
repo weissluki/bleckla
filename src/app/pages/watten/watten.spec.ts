@@ -47,6 +47,35 @@ describe('Watten', () => {
     expect(game.score('left')).toBe(0);
   });
 
+  it('cancels pending strokes before undoing the previous score', () => {
+    const game = new Watten();
+    game.recordScore('left', 3);
+    game.tapField('right');
+    game.tapField('right');
+
+    game.undo();
+
+    expect(game.selectedTeam).toBeNull();
+    expect(game.selectedStrokes).toBe(0);
+    expect(game.score('left')).toBe(3);
+    expect(game.historyStack.length).toBe(1);
+
+    game.undo();
+
+    expect(game.score('left')).toBe(0);
+    expect(game.rounds.length).toBe(0);
+  });
+
+  it('provides hand-drawing strokes for penalties, scores, and totals', () => {
+    const game = new Watten();
+
+    for (const value of [-2, 0, 2, 3, 4, 5, 6, 11, 15, 18, 21]) {
+      const strokes = game.scoreStrokes(value);
+      expect(strokes.length).toBeGreaterThan(0);
+      expect(strokes.every(stroke => stroke.path.length > 0)).toBeTrue();
+    }
+  });
+
   it('strikes a team when it is within two points of winning', () => {
     const game = new Watten();
     game.setMaxPoints(11);
