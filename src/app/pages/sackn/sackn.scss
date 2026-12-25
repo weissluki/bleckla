@@ -27,8 +27,11 @@ header { display:flex; flex-direction:column; align-items:center; padding:12px; 
 .controls-container { display:flex; flex-direction:column; align-items:center; gap:4px; width:100%; z-index:3; }
 .sack-container { display:flex; gap:5px; flex-wrap:wrap; min-height:26px; align-items:center; justify-content:center; }
 .sack-icon { width:24px; height:24px; cursor:pointer; fill:none; stroke:var(--ink-color); stroke-width:1.8; } .sack-icon.crossed { cursor:default; }
+.drawing { stroke-dasharray:1; stroke-dashoffset:1; animation:draw-stroke .9s ease-in-out forwards; }
+.sack-icon .drawing { animation-duration:1.15s; }
+@keyframes draw-stroke { to { stroke-dashoffset:0; } }
 .btn-add-sack { font-size:.7rem; padding:2px 6px; border:1px dashed #64748b; background:transparent; border-radius:3px; cursor:pointer; color:#64748b; }
-.rank-badge { position:absolute; right:10px; top:35%; font-size:1rem; font-weight:bold; color:var(--accent-color); border:2px solid var(--accent-color); padding:2px 4px; transform:rotate(12deg); background:var(--paper-color); z-index:4; }
+.rank-badge { position:absolute; left:calc(50% + 58px); top:35%; font-size:1rem; font-weight:bold; color:var(--accent-color); border:2px solid var(--accent-color); padding:2px 4px; transform:rotate(12deg); background:var(--paper-color); z-index:4; }
 .modal-overlay { position:fixed; inset:0; height:100dvh; background:rgba(0,0,0,.4); z-index:100; display:flex; justify-content:center; align-items:flex-start; padding-top:15vh; opacity:0; pointer-events:none; transition:opacity .15s ease; }
 .modal-overlay.active { opacity:1; pointer-events:auto; }
 .modal { background:var(--paper-color); border:1px solid #cbd5e1; padding:20px; width:85%; max-width:300px; text-align:center; border-radius:4px; box-shadow:5px 5px 20px rgba(0,0,0,.2); }
@@ -39,6 +42,9 @@ header { display:flex; flex-direction:column; align-items:center; padding:12px; 
   .content-area { display:flex!important; flex-direction:row!important; justify-content:space-around!important; align-items:center!important; padding:5px!important; }
   .content-area[data-players="5"] .player-row { grid-row:auto!important; grid-column:auto!important; justify-self:auto!important; width:auto!important; }
   .player-row { flex:1; width:100%; min-width:0; padding:2px; } .visual-container { width:100px; height:85px; } .visual-box { width:85px; } .visual-box svg { width:85px; height:85px; } .player-name-display { font-size:1.1rem; width:110px; }
-  .sack-icon { width:18px; height:18px; } .btn-add-sack { font-size:.6rem; padding:1px 4px; } .rank-badge { font-size:.8rem; top:20%; right:5px; }
+  .sack-icon { width:18px; height:18px; } .btn-add-sack { font-size:.6rem; padding:1px 4px; } .rank-badge { font-size:.8rem; top:20%; left:calc(50% + 48px); }
   .setup-screen { justify-content:center; padding:10px; } .setup-screen h2 { margin:0 0 8px; font-size:1rem; } .name-inputs-container { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; max-width:90%; margin-bottom:10px; } .name-inputs-container[data-count="4"], .name-inputs-container[data-count="2"] { grid-template-columns:repeat(2,1fr); } .setup-input-wrapper { padding:4px 8px; } .setup-name-input { font-size:.95rem; } .btn-start-game { padding:8px 16px; font-size:.85rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .drawing, .sack-icon .drawing { animation-duration:1ms; }
 }

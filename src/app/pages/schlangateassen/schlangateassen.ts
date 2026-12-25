@@ -14,12 +14,14 @@ interface TeamData {
 }
 
 interface TickMark {
+  id: string;
   x1: number;
   y1: number;
   x2: number;
   y2: number;
   team: Team;
   thick: boolean;
+  animate: boolean;
 }
 
 @Component({
@@ -80,7 +82,7 @@ export class Schlangateassen {
   lineClick(team: Team, value: number): void {
     this.saveState();
     this.teamData[team][`ticks${value}` as 'ticks100' | 'ticks50' | 'ticks20']++;
-    this.calculate();
+    this.calculate(true);
     this.save();
   }
 
@@ -120,34 +122,42 @@ export class Schlangateassen {
     return d.ticks100 * 100 + d.ticks50 * 50 + d.ticks20 * 20 + d.restPoints;
   }
 
-  calculate(): void {
+  calculate(animateNewTicks = false): void {
+    const previousTicks = new Map<string, TickMark>();
+    this.tickMarks.forEach(tick => previousTicks.set(tick.id, tick));
     this.splitOverflow();
     this.tickMarks = [];
     (['left', 'right'] as Team[]).forEach(team => {
       const d = this.teamData[team];
-      this.renderTicks(team, 60, d.ticks100);
-      this.renderTicks(team, 190, d.ticks50);
-      this.renderTicks(team, 320, d.ticks20);
+      this.renderTicks(team, 60, d.ticks100, previousTicks, animateNewTicks);
+      this.renderTicks(team, 190, d.ticks50, previousTicks, animateNewTicks);
+      this.renderTicks(team, 320, d.ticks20, previousTicks, animateNewTicks);
     });
     this.checkWinner();
   }
 
-  private renderTicks(team: Team, y: number, count: number): void {
+  private renderTicks(team: Team, y: number, count: number, previousTicks: Map<string, TickMark>, animateNewTicks: boolean): void {
     const startX = team === 'left' ? 205 : 255;
     const spacing = team === 'left' ? -9 : 9;
     const bundleSpacing = team === 'left' ? -48 : 48;
     for (let i = 0; i < count; i++) {
+      const id = `${team}-${y}-${i}`;
+      const previous = previousTicks.get(id);
+      if (previous) {
+        this.tickMarks.push(previous);
+        continue;
+      }
       const bundle = Math.floor(i / 5);
       const index = i % 5;
       const baseX = startX + bundle * bundleSpacing;
       if (index < 4) {
         const x = baseX + index * spacing;
         const slant = (Math.random() - 0.5) * 2;
-        this.tickMarks.push({ x1: x + slant, y1: y - 12, x2: x - spacing / 4, y2: y + 14, team, thick: false });
+        this.tickMarks.push({ id, x1: x + slant, y1: y - 12, x2: x - spacing / 4, y2: y + 14, team, thick: false, animate: animateNewTicks });
       } else {
         const xStart = baseX - spacing * 0.5;
         const xEnd = baseX + 3 * spacing + spacing * 0.5;
-        this.tickMarks.push({ x1: xStart, y1: y + 8, x2: xEnd, y2: y - 8, team, thick: true });
+        this.tickMarks.push({ id, x1: xEnd, y1: y - 8, x2: xStart, y2: y + 8, team, thick: true, animate: animateNewTicks });
       }
     }
   }
@@ -171,7 +181,7 @@ export class Schlangateassen {
       const opponent: Team = this.selectedTeam === 'left' ? 'right' : 'left';
       this.teamData[opponent].restPoints += 157 - value;
     }
-    this.calculate();
+    this.calculate(true);
     this.save();
     this.modal = null;
   }
@@ -179,7 +189,7 @@ export class Schlangateassen {
   submitMatsch(): void {
     this.saveState();
     this.teamData[this.selectedTeam].restPoints += 256;
-    this.calculate();
+    this.calculate(true);
     this.save();
     this.modal = null;
   }
@@ -205,7 +215,7 @@ export class Schlangateassen {
     }
     this.saveState();
     this.teamData[this.selectedTeam].restPoints = this.targetFieldType === 'gute' ? Math.abs(value) : -Math.abs(value);
-    this.calculate();
+    this.calculate(true);
     this.save();
     this.modal = null;
   }

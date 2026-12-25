@@ -22,7 +22,10 @@ header { display:flex; justify-content:space-between; align-items:center; paddin
 .snake-line { fill:none; stroke:#475569; stroke-width:14; stroke-linecap:round; opacity:.25; pointer-events:none; }
 .center-line { stroke:#94a3b8; stroke-width:1; stroke-dasharray:8 4; }
 .tick-mark { stroke-width:3.5; stroke-linecap:round; filter:drop-shadow(.5px .5px 0 rgba(0,0,0,.1)); pointer-events:none; }
+.tick-mark.drawing { stroke-dasharray:1; stroke-dashoffset:1; animation:draw-tick .9s ease-in-out forwards; }
 .tick-left { stroke:var(--left-ink); } .tick-right { stroke:var(--right-ink); }
+@keyframes draw-tick { to { stroke-dashoffset:0; } }
+@media (prefers-reduced-motion: reduce) { .tick-mark.drawing { animation-duration:1ms; } }
 .modal-overlay { position:fixed; inset:0; width:100%; height:100dvh; background:rgba(0,0,0,.4); z-index:100; display:flex; justify-content:center; align-items:flex-start; padding-top:12vh; opacity:0; pointer-events:none; transition:opacity .15s ease; }
 .modal-overlay.active { opacity:1; pointer-events:auto; }
 .modal { background:var(--paper-color); border:1px solid #475569; border-radius:4px; padding:20px; width:85%; max-width:320px; text-align:center; box-shadow:5px 5px 20px rgba(0,0,0,.3); }

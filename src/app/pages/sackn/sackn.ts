@@ -3,8 +3,8 @@ import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { BrandingFooter } from '../../shared/branding-footer/branding-footer';
 
-interface Sack { crossed: boolean; }
-interface Player { name: string; ticks: number; sacks: Sack[]; finished: boolean; rank: number; }
+interface Sack { crossed: boolean; animateOutline?: boolean; animateCross?: boolean; }
+interface Player { name: string; ticks: number; animatingTick: number | null; sacks: Sack[]; finished: boolean; rank: number; }
 
 @Component({
   selector: 'app-sackn',
@@ -34,6 +34,11 @@ export class Sackn {
     if (savedPlayers) {
       this.players = JSON.parse(savedPlayers);
       this.players.forEach((p, idx) => {
+        p.animatingTick = null;
+        p.sacks.forEach(sack => {
+          sack.animateOutline = false;
+          sack.animateCross = false;
+        });
         if (idx < 5) this.savedNamesMaster[idx] = p.name.startsWith('Spieler ') && p.name === `Spieler ${idx + 1}` ? '' : p.name;
       });
     } else {
@@ -45,7 +50,7 @@ export class Sackn {
   generateFresh(): void {
     this.players = [];
     for (let i = 0; i < this.playerCount; i++) {
-      this.players.push({ name: this.savedNamesMaster[i] || `Spieler ${i + 1}`, ticks: 0, sacks: [], finished: false, rank: 0 });
+      this.players.push({ name: this.savedNamesMaster[i] || `Spieler ${i + 1}`, ticks: 0, animatingTick: null, sacks: [], finished: false, rank: 0 });
     }
   }
 
@@ -57,6 +62,13 @@ export class Sackn {
   undo(): void {
     if (this.isSetupActive || !this.historyStack.length) return;
     this.players = this.historyStack.pop()!;
+    this.players.forEach(player => {
+      player.animatingTick = null;
+      player.sacks.forEach(sack => {
+        sack.animateOutline = false;
+        sack.animateCross = false;
+      });
+    });
     this.save();
   }
 
@@ -113,11 +125,13 @@ export class Sackn {
     this.saveState();
     if (player.ticks < 5) {
       player.ticks++;
+      player.animatingTick = player.ticks;
       if (player.ticks === 5 && !player.sacks.some(s => !s.crossed)) this.finish(player);
     } else {
       const open = player.sacks.find(s => !s.crossed);
       if (open) {
         open.crossed = true;
+        open.animateCross = true;
         if (!player.sacks.some(s => !s.crossed)) this.finish(player);
       }
     }
@@ -128,7 +142,7 @@ export class Sackn {
     const player = this.players[index];
     if (player.finished) return;
     this.saveState();
-    player.sacks.push({ crossed: false });
+    player.sacks.push({ crossed: false, animateOutline: true });
     this.save();
   }
 
@@ -138,6 +152,7 @@ export class Sackn {
     if (player.finished || player.sacks[sIndex].crossed) return;
     this.saveState();
     player.sacks[sIndex].crossed = true;
+    player.sacks[sIndex].animateCross = true;
     if (player.ticks === 5 && !player.sacks.some(s => !s.crossed)) this.finish(player);
     this.save();
   }

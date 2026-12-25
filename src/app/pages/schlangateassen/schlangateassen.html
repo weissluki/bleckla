@@ -32,9 +32,10 @@
       <rect class="click-zone" x="240" y="145" width="200" height="90" (click)="lineClick('right', 50)" />
       <rect class="click-zone" x="20" y="275" width="200" height="90" (click)="lineClick('left', 20)" />
       <rect class="click-zone" x="240" y="275" width="200" height="90" (click)="lineClick('right', 20)" />
-      @for (tick of tickMarks; track $index) {
+      @for (tick of tickMarks; track tick.id) {
         <line [attr.x1]="tick.x1" [attr.y1]="tick.y1" [attr.x2]="tick.x2" [attr.y2]="tick.y2"
-          class="tick-mark" [class.tick-left]="tick.team === 'left'" [class.tick-right]="tick.team === 'right'"
+          class="tick-mark" [class.drawing]="tick.animate" [attr.pathLength]="tick.animate ? 1 : null"
+          (animationend)="tick.animate = false" [class.tick-left]="tick.team === 'left'" [class.tick-right]="tick.team === 'right'"
           [style.stroke-width]="tick.thick ? '4px' : null" />
       }
     </svg>
