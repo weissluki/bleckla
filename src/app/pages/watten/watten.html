@@ -1,0 +1,164 @@
+<main class="bleckl">
+  <header>
+    <div class="header-top">
+      <button class="action-btn" (click)="openNames()">Namen ✎</button>
+      <a routerLink="/" class="menu-link">☰ Watten</a>
+      <div class="header-actions">
+        <button class="action-btn" [class.disabled]="historyStack.length === 0" (click)="undo()">⟲ Zurück</button>
+        <button class="action-btn" (click)="modal = 'reset'">★ Neu</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="content-area">
+    @if (roundForFour) {
+      <div class="round-marker" role="status">Es gian 4e</div>
+    }
+
+    <div class="game-area">
+      <aside class="side-controls" [attr.aria-label]="'Punkte für ' + teamNames.left">
+        <button class="special-btn penalty-btn" (click)="recordPenalty('left')">−2</button>
+        @for (value of scoreButtons; track value) {
+          <button class="special-btn" (click)="recordScore('left', value)">{{ value }}</button>
+        }
+        <button class="special-btn stake-btn" [class.selected]="roundForFour" [attr.aria-pressed]="roundForFour" (click)="toggleFourPointRound()">4)</button>
+      </aside>
+
+      <section class="scoreboard" aria-label="Punktestand">
+        <button class="target-score" [attr.aria-label]="'Spielziel ' + maxPoints" (click)="modal = 'max'">
+          <span class="target-half">
+            <span class="target-team">{{ teamNames.left }}</span>
+            <span class="target-points">{{ maxPoints.toString().slice(0, -1) }}</span>
+          </span>
+          <span class="target-half">
+            <span class="target-team">{{ teamNames.right }}</span>
+            <span class="target-points">{{ maxPoints.toString().slice(-1) }}</span>
+          </span>
+        </button>
+        <div class="score-fields">
+          <button type="button" class="team-field team-left" [class.active]="selectedTeam === 'left'"
+            [attr.aria-label]="'Punkte auswählen für ' + teamNames.left" (click)="tapField('left')">
+            <span class="round-list">
+              @for (round of rounds; track round.id) {
+                <span class="round-entry" [class.empty-score]="round.left === null" [class.negative-score]="round.left !== null && round.left < 0"
+                  [class.drawing-number]="round.animate && round.left !== null" (animationend)="finishRoundAnimation(round.id)">
+                  {{ round.left ?? '–' }}
+                </span>
+              }
+              @if (selectedTeam !== null) {
+                <span class="round-entry pending-entry">
+                  @if (selectedTeam === 'left') {
+                    <span class="tally-strokes" aria-label="{{ selectedStrokes }} Striche">
+                      @for (stroke of strokeSlots; track stroke) {
+                        <span class="tally-stroke" [class.drawn]="selectedStrokes >= stroke"></span>
+                      }
+                    </span>
+                  } @else { – }
+                </span>
+              }
+              @if (rounds.length === 0 && selectedTeam === null) {
+                <span class="empty-state">–</span>
+              }
+            </span>
+            <span class="team-total" [class.drawing-number]="totalAnimations.left" (animationend)="finishTotalAnimation('left')">{{ score('left') }}</span>
+          </button>
+
+          <button type="button" class="team-field team-right" [class.active]="selectedTeam === 'right'"
+            [attr.aria-label]="'Punkte auswählen für ' + teamNames.right" (click)="tapField('right')">
+            <span class="round-list">
+              @for (round of rounds; track round.id) {
+                <span class="round-entry" [class.empty-score]="round.right === null" [class.negative-score]="round.right !== null && round.right < 0"
+                  [class.drawing-number]="round.animate && round.right !== null" (animationend)="finishRoundAnimation(round.id)">
+                  {{ round.right ?? '–' }}
+                </span>
+              }
+              @if (selectedTeam !== null) {
+                <span class="round-entry pending-entry">
+                  @if (selectedTeam === 'right') {
+                    <span class="tally-strokes" aria-label="{{ selectedStrokes }} Striche">
+                      @for (stroke of strokeSlots; track stroke) {
+                        <span class="tally-stroke" [class.drawn]="selectedStrokes >= stroke"></span>
+                      }
+                    </span>
+                  } @else { – }
+                </span>
+              }
+              @if (rounds.length === 0 && selectedTeam === null) {
+                <span class="empty-state">–</span>
+              }
+            </span>
+            <span class="team-total" [class.drawing-number]="totalAnimations.right" (animationend)="finishTotalAnimation('right')">{{ score('right') }}</span>
+          </button>
+        </div>
+        <svg class="strike-overlay" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          @if (isStruck('left')) {
+            <path class="strike-line drawing" d="M 25 5 V 92" />
+          }
+          @if (isStruck('right')) {
+            <path class="strike-line drawing" d="M 75 5 V 92" />
+          }
+        </svg>
+      </section>
+
+      <aside class="side-controls" [attr.aria-label]="'Punkte für ' + teamNames.right">
+        <button class="special-btn penalty-btn" (click)="recordPenalty('right')">−2</button>
+        @for (value of scoreButtons; track value) {
+          <button class="special-btn" (click)="recordScore('right', value)">{{ value }}</button>
+        }
+        <button class="special-btn stake-btn" [class.selected]="roundForFour" [attr.aria-pressed]="roundForFour" (click)="toggleFourPointRound()">4)</button>
+      </aside>
+    </div>
+
+    @if (selectedTeam !== null && selectedStrokes > 0) {
+      <div class="confirm-row">
+        <button class="confirm-btn" (click)="confirmSelection()">Bestätigen</button>
+      </div>
+    }
+  </div>
+
+  <app-branding-footer />
+</main>
+
+<div class="modal-overlay" [class.active]="modal === 'names'">
+  <div class="modal">
+    <h3>Namen ändern</h3>
+    <label>Team 1<input [(ngModel)]="nameInputs.left" autocomplete="off" (keydown.enter)="saveNames()"></label>
+    <label>Team 2<input [(ngModel)]="nameInputs.right" autocomplete="off" (keydown.enter)="saveNames()"></label>
+    @if (nameError) { <p class="input-error">Bitte beide Namen eingeben.</p> }
+    <div class="modal-buttons">
+      <button class="btn" (click)="modal = null">Abbrechen</button>
+      <button class="btn btn-confirm" (click)="saveNames()">Speichern</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" [class.active]="modal === 'max'">
+  <div class="modal">
+    <h3>Spielziel auswählen</h3>
+    <div class="target-options">
+      @for (points of maxPointOptions; track points) {
+        <button class="btn" [class.btn-confirm]="maxPoints === points" (click)="setMaxPoints(points)">{{ points }}</button>
+      }
+    </div>
+    <button class="btn cancel-btn" (click)="modal = null">Zurück</button>
+  </div>
+</div>
+
+<div class="modal-overlay" [class.active]="modal === 'reset'">
+  <div class="modal">
+    <h3>Neues Spiel starten?</h3>
+    <p>Der aktuelle Punktestand wird dabei gelöscht.</p>
+    <div class="modal-buttons">
+      <button class="btn" (click)="modal = null">Abbrechen</button>
+      <button class="btn btn-danger" (click)="reset()">Neustart</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" [class.active]="winnerMessage !== ''">
+  <div class="modal">
+    <h3 class="winner-title">Sieg!</h3>
+    <p class="winner-message">{{ winnerMessage }}</p>
+    <button class="btn btn-confirm full" (click)="reset()">Neues Spiel</button>
+  </div>
+</div>
