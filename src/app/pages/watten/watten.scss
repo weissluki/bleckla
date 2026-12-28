@@ -5,13 +5,13 @@ header { flex-shrink:0; padding:7px 10px; border-bottom:2px solid #cbd5e1; backg
 .header-top > .action-btn { justify-self:start; }
 .menu-link { color:#64748b; font-size:1rem; font-weight:bold; text-decoration:none; text-transform:uppercase; white-space:nowrap; }
 .header-actions { display:flex; justify-content:flex-end; gap:5px; }
-.action-btn { min-height:36px; padding:5px 7px; border:1px solid #cbd5e1; border-radius:3px; background:#fff; color:#64748b; font-size:.78rem; white-space:nowrap; cursor:pointer; }
+.action-btn { min-height:34px; padding:4px 7px; border:1px solid #cbd5e1; border-radius:3px; background:#fff; color:#64748b; font-size:.76rem; white-space:nowrap; cursor:pointer; }
 .action-btn.disabled { opacity:.4; pointer-events:none; }
 .content-area { display:flex; flex:1; min-height:0; flex-direction:column; gap:7px; padding:8px 10px calc(54px + env(safe-area-inset-bottom, 0px)); }
 .round-marker { flex-shrink:0; padding:4px; border:1px dashed var(--accent-color); color:var(--accent-color); text-align:center; font-size:.8rem; font-weight:bold; }
-.game-area { display:grid; flex:1; min-height:0; grid-template-columns:50px minmax(0,1fr) 50px; gap:6px; }
+.game-area { display:grid; flex:1; min-height:0; grid-template-columns:48px minmax(0,1fr) 48px; gap:6px; }
 .side-controls { display:flex; flex-direction:column; align-items:stretch; justify-content:center; gap:5px; }
-.special-btn { min-height:44px; padding:4px 2px; border:1px solid #cbd5e1; border-radius:3px; background:rgba(255,255,255,.9); color:var(--ink-color); font-size:1rem; font-weight:800; cursor:pointer; }
+.special-btn { min-height:40px; padding:3px 2px; border:1px solid #cbd5e1; border-radius:3px; background:rgba(255,255,255,.9); color:var(--ink-color); font-size:.95rem; font-weight:800; cursor:pointer; }
 .penalty-btn { color:var(--accent-color); }
 .stake-btn { border-style:dashed; color:var(--accent-color); }
 .special-btn.selected { border-color:var(--accent-color); background:var(--accent-color); color:var(--paper-color); }
@@ -20,13 +20,13 @@ header { flex-shrink:0; padding:7px 10px; border-bottom:2px solid #cbd5e1; backg
 .target-score { display:grid; width:100%; height:48px; flex-shrink:0; grid-template-columns:1fr 1fr; align-items:center; border:0; border-bottom:2px solid rgba(161,130,98,.65); background:rgba(247,245,238,.9); color:var(--ink-color); font-weight:bold; cursor:pointer; }
 .target-half { display:flex; min-width:0; flex-direction:column; align-items:center; justify-content:center; line-height:1.1; }
 .target-team { max-width:100%; padding:1px 3px; overflow:hidden; color:#64748b; font-size:.58rem; opacity:.75; text-overflow:ellipsis; text-transform:uppercase; white-space:nowrap; }
-.target-points { font-size:1.62rem; }
+.target-points { font-size:1.58rem; }
 .score-fields { display:grid; flex:1; min-height:0; grid-template-columns:1fr 1fr; }
 .team-field { display:flex; min-width:0; min-height:0; flex-direction:column; align-items:stretch; padding:0; overflow:hidden; border:0; background:transparent; color:var(--ink-color); text-align:center; cursor:pointer; }
 .team-field.active { background:rgba(29,78,216,.06); }
 .team-right.active { background:rgba(185,28,28,.06); }
 .round-list { display:flex; flex:1; min-height:0; flex-direction:column; overflow-y:auto; }
-.round-entry { display:flex; min-height:34px; flex-shrink:0; align-items:center; justify-content:center; color:var(--left-ink); font-size:1.15rem; }
+.round-entry { display:flex; min-height:33px; flex-shrink:0; align-items:center; justify-content:center; color:var(--left-ink); font-size:1.12rem; }
 .team-right .round-entry { color:var(--right-ink); }
 .round-entry.empty-score { color:#94a3b8; }
 .round-entry.negative-score { color:var(--accent-color); }
@@ -35,9 +35,9 @@ header { flex-shrink:0; padding:7px 10px; border-bottom:2px solid #cbd5e1; backg
 .tally-stroke { height:0; border-left:2px solid var(--left-ink); transition:height .18s ease-out; }
 .team-right .tally-stroke { border-color:var(--right-ink); }
 .tally-stroke.drawn { height:22px; }
-.team-total { display:flex; flex-shrink:0; align-items:center; justify-content:center; padding:5px 2px; color:var(--left-ink); font-size:1.55rem; font-weight:bold; }
+.team-total { display:flex; flex-shrink:0; align-items:center; justify-content:center; padding:5px 2px; color:var(--left-ink); font-size:1.48rem; font-weight:bold; }
 .team-right .team-total { color:var(--right-ink); }
-.handwritten-number { display:block; width:auto; height:1.22em; overflow:visible; }
+.handwritten-number { display:block; width:auto; height:1.16em; overflow:visible; }
 .handwritten-number path { fill:none; stroke:currentColor; stroke-width:4; stroke-linecap:round; stroke-linejoin:round; }
 .handwritten-number.drawing path { stroke-dasharray:120; stroke-dashoffset:120; animation:draw-score-stroke .28s ease-out forwards; }
 .strike-overlay { position:absolute; inset:0; z-index:5; width:100%; height:100%; overflow:visible; pointer-events:none; }
@@ -65,21 +65,24 @@ header { flex-shrink:0; padding:7px 10px; border-bottom:2px solid #cbd5e1; backg
 .winner-message { font-size:1.1rem!important; font-weight:bold; }
 @media (max-height:600px) {
   .content-area { gap:4px; padding-top:4px; padding-bottom:calc(46px + env(safe-area-inset-bottom, 0px)); }
-  .special-btn { min-height:38px; font-size:.95rem; }
-  .round-entry { min-height:27px; }
+  .special-btn { min-height:34px; font-size:.92rem; }
+  .round-entry { min-height:29px; }
   .target-score { height:43px; }
 }
 @media (pointer:coarse) {
-  .game-area { grid-template-columns:52px minmax(0,1fr) 52px; }
-  .special-btn { min-height:46px; font-size:1.05rem; }
-  .action-btn { min-height:40px; padding-inline:8px; }
-  .target-score { height:52px; }
-  .target-team { font-size:.64rem; }
-  .target-points { font-size:1.7rem; }
-  .round-entry { min-height:36px; }
-  .team-total { font-size:1.65rem; }
-  .confirm-btn { min-height:46px; }
-  .btn { min-height:46px; }
+  .game-area { grid-template-columns:49px minmax(0,1fr) 49px; }
+  .special-btn { min-height:43px; font-size:1rem; }
+  .action-btn { min-height:38px; padding-inline:8px; }
+  .target-score { height:50px; }
+  .target-team { font-size:.62rem; }
+  .target-points { font-size:1.64rem; }
+  .round-entry { min-height:34px; }
+  .team-total { font-size:1.56rem; }
+  .confirm-btn { min-height:44px; }
+  .btn { min-height:44px; }
+}
+@media (pointer:coarse) and (max-height:600px) {
+  .special-btn { min-height:36px; font-size:.92rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .strike-line.drawing, .handwritten-number.drawing path { animation-duration:1ms; animation-delay:0ms; }
