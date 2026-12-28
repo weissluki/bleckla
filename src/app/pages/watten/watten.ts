@@ -7,7 +7,7 @@ type Team = 'left' | 'right';
 type TeamSelection = Team | null;
 type RoundPoints = 1 | 2 | 3 | 4 | 5 | 6;
 type ScoreValue = -2 | RoundPoints;
-type WattenModal = 'max' | 'names' | 'reset' | null;
+type WattenModal = 'max' | 'reset' | null;
 
 interface WattenRound {
   id: number;
@@ -41,6 +41,7 @@ interface ScoreStroke {
 })
 export class Watten {
   readonly strokeSlots = [1, 2, 3, 4, 5, 6];
+  readonly teamSides: Team[] = ['left', 'right'];
   readonly scoreButtons: RoundPoints[] = [2, 3, 4, 5, 6];
   readonly maxPointOptions = [11, 15, 18, 21];
   rounds: WattenRound[] = [];
@@ -54,6 +55,7 @@ export class Watten {
   totalAnimations: Record<Team, boolean> = { left: false, right: false };
   winnerMessage = '';
   modal: WattenModal = null;
+  isNamingTeams = false;
   nameError = false;
 
   private readonly storageKey = 'watten_game';
@@ -140,6 +142,7 @@ export class Watten {
   }
 
   undo(): void {
+    if (this.isNamingTeams) return;
     if (this.selectedTeam !== null || this.selectedStrokes > 0) {
       this.selectedTeam = null;
       this.selectedStrokes = 0;
@@ -242,10 +245,14 @@ export class Watten {
     this.save();
   }
 
-  openNames(): void {
+  toggleNames(): void {
+    if (this.isNamingTeams) {
+      this.saveNames();
+      return;
+    }
     this.nameInputs = { ...this.teamNames };
     this.nameError = false;
-    this.modal = 'names';
+    this.isNamingTeams = true;
   }
 
   saveNames(): void {
@@ -257,7 +264,8 @@ export class Watten {
     }
     this.teamNames = { left, right };
     this.nameInputs = { ...this.teamNames };
-    this.modal = null;
+    this.isNamingTeams = false;
+    this.nameError = false;
     this.checkWinner();
     this.save();
   }
@@ -277,6 +285,7 @@ export class Watten {
     this.selectedStrokes = 0;
     this.totalAnimations = { left: false, right: false };
     this.winnerMessage = '';
+    this.isNamingTeams = false;
     this.modal = null;
     this.save();
   }

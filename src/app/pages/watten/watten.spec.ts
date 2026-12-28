@@ -90,6 +90,31 @@ describe('Watten', () => {
     expect(game.isStruck('left')).toBeFalse();
   });
 
+  it('keeps the team naming screen open when a name is blank', () => {
+    const game = new Watten();
+    game.toggleNames();
+    game.nameInputs.left = 'Luki';
+    game.nameInputs.right = '  ';
+
+    game.toggleNames();
+
+    expect(game.isNamingTeams).toBeTrue();
+    expect(game.nameError).toBeTrue();
+    expect(game.teamNames).toEqual({ left: 'Team 1', right: 'Team 2' });
+  });
+
+  it('trims and saves team names from the naming screen', () => {
+    const game = new Watten();
+    game.toggleNames();
+    game.nameInputs = { left: ' Luki ', right: ' Andi ' };
+
+    game.toggleNames();
+
+    expect(game.isNamingTeams).toBeFalse();
+    expect(game.teamNames).toEqual({ left: 'Luki', right: 'Andi' });
+    expect(new Watten().teamNames).toEqual({ left: 'Luki', right: 'Andi' });
+  });
+
   it('declares a winner at the selected target and restores saved names and scores', () => {
     const game = new Watten();
     game.nameInputs = { left: 'Luki', right: 'Andi' };

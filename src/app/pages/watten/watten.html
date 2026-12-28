@@ -2,7 +2,9 @@
   <header>
     <div class="header-top">
       <div class="header-leading">
-        <button type="button" class="action-btn" aria-label="Namen bearbeiten" title="Namen bearbeiten" (click)="openNames()">
+        <button type="button" class="action-btn"
+          [attr.aria-label]="isNamingTeams ? 'Namen speichern' : 'Namen bearbeiten'"
+          [title]="isNamingTeams ? 'Namen speichern' : 'Namen bearbeiten'" (click)="toggleNames()">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3 17v4h4Z"></path>
             <path d="m15 5 4 4"></path>
@@ -21,7 +23,7 @@
       <div class="header-title-container"><a routerLink="/" class="menu-link">☰ Watten</a></div>
       <div class="header-actions">
         <button type="button" class="action-btn"
-          [disabled]="historyStack.length === 0 && selectedTeam === null"
+          [disabled]="isNamingTeams || (historyStack.length === 0 && selectedTeam === null)"
           aria-label="Letzte Aktion rückgängig machen" title="Rückgängig" (click)="undo()">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="m9 14-5-5 5-5"></path>
@@ -40,18 +42,34 @@
   </header>
 
   <div class="content-area">
-    @if (roundForFour) {
-      <div class="round-marker" role="status">Es gian 4e</div>
-    }
+    @if (isNamingTeams) {
+      <div class="setup-screen">
+        <h2>Team benennen</h2>
+        <div class="name-inputs-container" data-count="2">
+          @for (team of teamSides; track team; let index = $index) {
+            <div class="setup-input-wrapper">
+              <span>{{ index + 1 }}</span>
+              <input class="setup-name-input" [class.input-error]="nameError && !nameInputs[team].trim()"
+                [(ngModel)]="nameInputs[team]" [placeholder]="'Team ' + (index + 1)" autocomplete="off">
+            </div>
+          }
+        </div>
+        @if (nameError) { <p class="input-error">Bitte beide Teamnamen eingeben.</p> }
+        <button class="btn-start-game" (click)="saveNames()">Speichern</button>
+      </div>
+    } @else {
+      @if (roundForFour) {
+        <div class="round-marker" role="status">Es gian 4e</div>
+      }
 
-    <div class="game-area">
-      <aside class="side-controls" [attr.aria-label]="'Punkte für ' + teamNames.left">
-        <button class="special-btn penalty-btn" (click)="recordPenalty('left')">−2</button>
-        @for (value of scoreButtons; track value) {
-          <button class="special-btn" (click)="recordScore('left', value)">{{ value }}</button>
-        }
-        <button class="special-btn stake-btn" [class.selected]="roundForFour" [attr.aria-pressed]="roundForFour" (click)="toggleFourPointRound()">4)</button>
-      </aside>
+      <div class="game-area">
+        <aside class="side-controls" [attr.aria-label]="'Punkte für ' + teamNames.left">
+          <button class="special-btn penalty-btn" (click)="recordPenalty('left')">−2</button>
+          @for (value of scoreButtons; track value) {
+            <button class="special-btn" (click)="recordScore('left', value)">{{ value }}</button>
+          }
+          <button class="special-btn stake-btn" [class.selected]="roundForFour" [attr.aria-pressed]="roundForFour" (click)="toggleFourPointRound()">4)</button>
+        </aside>
 
       <section class="scoreboard" aria-label="Punktestand">
         <button class="target-score" [attr.aria-label]="'Spielen bis ' + maxPoints" (click)="modal = 'max'">
@@ -149,37 +167,25 @@
         </svg>
       </section>
 
-      <aside class="side-controls" [attr.aria-label]="'Punkte für ' + teamNames.right">
-        <button class="special-btn penalty-btn" (click)="recordPenalty('right')">−2</button>
-        @for (value of scoreButtons; track value) {
-          <button class="special-btn" (click)="recordScore('right', value)">{{ value }}</button>
-        }
-        <button class="special-btn stake-btn" [class.selected]="roundForFour" [attr.aria-pressed]="roundForFour" (click)="toggleFourPointRound()">4)</button>
-      </aside>
-    </div>
-
-    @if (selectedTeam !== null && selectedStrokes > 0) {
-      <div class="confirm-row">
-        <button class="confirm-btn" (click)="confirmSelection()">Bestätigen</button>
+        <aside class="side-controls" [attr.aria-label]="'Punkte für ' + teamNames.right">
+          <button class="special-btn penalty-btn" (click)="recordPenalty('right')">−2</button>
+          @for (value of scoreButtons; track value) {
+            <button class="special-btn" (click)="recordScore('right', value)">{{ value }}</button>
+          }
+          <button class="special-btn stake-btn" [class.selected]="roundForFour" [attr.aria-pressed]="roundForFour" (click)="toggleFourPointRound()">4)</button>
+        </aside>
       </div>
+
+      @if (selectedTeam !== null && selectedStrokes > 0) {
+        <div class="confirm-row">
+          <button class="confirm-btn" (click)="confirmSelection()">Bestätigen</button>
+        </div>
+      }
     }
   </div>
 
   <app-branding-footer />
 </main>
-
-<div class="modal-overlay" [class.active]="modal === 'names'">
-  <div class="modal">
-    <h3>Namen ändern</h3>
-    <label>Team 1<input [(ngModel)]="nameInputs.left" autocomplete="off" (keydown.enter)="saveNames()"></label>
-    <label>Team 2<input [(ngModel)]="nameInputs.right" autocomplete="off" (keydown.enter)="saveNames()"></label>
-    @if (nameError) { <p class="input-error">Bitte beide Namen eingeben.</p> }
-    <div class="modal-buttons">
-      <button class="btn" (click)="modal = null">Abbrechen</button>
-      <button class="btn btn-confirm" (click)="saveNames()">Speichern</button>
-    </div>
-  </div>
-</div>
 
 <div class="modal-overlay" [class.active]="modal === 'max'">
   <div class="modal">

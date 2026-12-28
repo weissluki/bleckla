@@ -28,6 +28,14 @@ body {
 
 button, input { font-family: inherit; }
 
+.setup-screen { flex-grow:1; width:100%; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; padding:20px; overflow-y:auto; }
+.setup-screen h2 { font-size:1.1rem; text-transform:uppercase; color:var(--accent-color); margin:5px 0 15px; }
+.name-inputs-container { display:flex; flex-direction:column; gap:8px; width:100%; max-width:280px; margin-bottom:15px; }
+.setup-input-wrapper { display:flex; align-items:center; gap:12px; background:#fff; border:1px solid #cbd5e1; padding:6px 12px; border-radius:4px; }
+.setup-input-wrapper span { font-size:.95rem; color:#94a3b8; font-weight:bold; min-width:12px; text-align:center; }
+.setup-name-input { border:none; outline:none; font-size:1.1rem; font-weight:bold; color:var(--ink-color); width:100%; background:transparent; }
+.btn-start-game { background:var(--ink-color); color:var(--paper-color); border:none; padding:10px 24px; font-size:.95rem; font-weight:bold; text-transform:uppercase; cursor:pointer; border-radius:4px; box-shadow:3px 3px 0 rgba(0,0,0,.15); }
+
 .bleckl { view-transition-name: bleckl-page; }
 
 ::view-transition-group(root),
@@ -105,4 +113,14 @@ button, input { font-family: inherit; }
   ::view-transition-new(bleckl-page) {
     animation-duration: 1ms;
   }
+}
+
+@media (max-height:500px) and (orientation:landscape) {
+  .setup-screen { justify-content:center; padding:10px; }
+  .setup-screen h2 { margin:0 0 8px; font-size:1rem; }
+  .name-inputs-container { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; max-width:90%; margin-bottom:10px; }
+  .name-inputs-container[data-count="4"], .name-inputs-container[data-count="2"] { grid-template-columns:repeat(2,1fr); }
+  .setup-input-wrapper { padding:4px 8px; }
+  .setup-name-input { font-size:.95rem; }
+  .btn-start-game { padding:8px 16px; font-size:.85rem; }
 }
