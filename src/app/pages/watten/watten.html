@@ -1,11 +1,40 @@
 <main class="bleckl">
   <header>
     <div class="header-top">
-      <button class="action-btn" (click)="openNames()">Namen ✎</button>
-      <a routerLink="/" class="menu-link">☰ Watten</a>
+      <div class="header-leading">
+        <button type="button" class="action-btn" aria-label="Namen bearbeiten" title="Namen bearbeiten" (click)="openNames()">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3 17v4h4Z"></path>
+            <path d="m15 5 4 4"></path>
+          </svg>
+        </button>
+        <button type="button" class="action-btn target-setting-btn"
+          [attr.aria-label]="'Spielziel wählen, aktuell ' + maxPoints + ' Punkte'" title="Spielziel wählen"
+          (click)="modal = 'max'">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M8 4h8v5a4 4 0 0 1-8 0V4Z"></path>
+            <path d="M8 6H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4m-4 1v5m-4 2h8"></path>
+          </svg>
+          <span class="target-setting-badge">{{ maxPoints }}</span>
+        </button>
+      </div>
+      <div class="header-title-container"><a routerLink="/" class="menu-link">☰ Watten</a></div>
       <div class="header-actions">
-        <button class="action-btn" [class.disabled]="historyStack.length === 0 && selectedTeam === null" (click)="undo()">⟲ Zurück</button>
-        <button class="action-btn" (click)="modal = 'reset'">★ Neu</button>
+        <button type="button" class="action-btn"
+          [disabled]="historyStack.length === 0 && selectedTeam === null"
+          aria-label="Letzte Aktion rückgängig machen" title="Rückgängig" (click)="undo()">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m9 14-5-5 5-5"></path>
+            <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H13"></path>
+          </svg>
+        </button>
+        <button type="button" class="action-btn" aria-label="Neues Spiel starten" title="Neues Spiel"
+          (click)="modal = 'reset'">
+          <svg viewBox="0 0 24 24" aria-hidden="true" style="transform:scaleX(-1)">
+            <path d="M3 2v6h6"></path>
+            <path d="M3 13a9 9 0 1 0 2.64-6.36L3 8"></path>
+          </svg>
+        </button>
       </div>
     </div>
   </header>

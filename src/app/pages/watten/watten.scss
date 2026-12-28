@@ -1,12 +1,16 @@
 :host { display:flex; width:100%; height:100%; align-items:center; justify-content:center; }
 .bleckl { position:relative; width:100%; max-width:650px; height:100%; max-height:100dvh; background:var(--paper-color); background-image:linear-gradient(var(--grid-color) 1px,transparent 1px),linear-gradient(90deg,var(--grid-color) 1px,transparent 1px); background-size:20px 20px; border-top:15px solid var(--accent-color); display:flex; flex-direction:column; overflow:hidden; }
-header { flex-shrink:0; padding:7px 10px; border-bottom:2px solid #cbd5e1; background:rgba(247,245,238,.9); }
-.header-top { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; min-height:30px; }
-.header-top > .action-btn { justify-self:start; }
-.menu-link { color:#64748b; font-size:1rem; font-weight:bold; text-decoration:none; text-transform:uppercase; white-space:nowrap; }
-.header-actions { display:flex; justify-content:flex-end; gap:5px; }
-.action-btn { min-height:34px; padding:4px 7px; border:1px solid #cbd5e1; border-radius:3px; background:#fff; color:#64748b; font-size:.76rem; white-space:nowrap; cursor:pointer; }
-.action-btn.disabled { opacity:.4; pointer-events:none; }
+header { flex-shrink:0; padding:10px 8px; border-bottom:2px solid #cbd5e1; background:rgba(247,245,238,.9); }
+.header-top { display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:6px; }
+.header-leading { display:flex; gap:4px; }
+.header-title-container { justify-self:center; font-weight:bold; white-space:nowrap; }
+.menu-link { color:#64748b; font-size:1.05rem; font-weight:bold; text-decoration:none; text-transform:uppercase; white-space:nowrap; }
+.header-actions { display:flex; justify-self:end; gap:4px; flex-shrink:0; }
+.action-btn { display:flex; width:40px; height:40px; flex-shrink:0; align-items:center; justify-content:center; padding:5px; border:1px solid #cbd5e1; border-radius:4px; background:#fff; color:#64748b; cursor:pointer; }
+.action-btn:disabled { opacity:.4; cursor:default; }
+.action-btn svg { display:block; width:22px; height:22px; flex:0 0 22px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.target-setting-btn { width:52px; gap:1px; }
+.target-setting-badge { min-width:17px; color:var(--accent-color); font-size:.72rem; font-weight:bold; }
 .content-area { display:flex; flex:1; min-height:0; flex-direction:column; gap:7px; padding:8px 10px calc(54px + env(safe-area-inset-bottom, 0px)); }
 .round-marker { flex-shrink:0; padding:4px; border:1px dashed var(--accent-color); color:var(--accent-color); text-align:center; font-size:.8rem; font-weight:bold; }
 .game-area { display:grid; flex:1; min-height:0; grid-template-columns:48px minmax(0,1fr) 48px; gap:6px; }
