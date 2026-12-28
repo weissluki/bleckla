@@ -1,4 +1,4 @@
-# Vinschger Bleckl (Angular)
+# Vinschger Bleckl
 
 Angular application with the Vinschger Bleckl menu, Schlångate Assn and Såckn scorekeeping pages.
 
