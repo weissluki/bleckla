@@ -1,3 +1,5 @@
+import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { Watten } from './watten';
 
 describe('Watten', () => {
@@ -74,6 +76,27 @@ describe('Watten', () => {
       expect(strokes.length).toBeGreaterThan(0);
       expect(strokes.every(stroke => stroke.path.length > 0)).toBeTrue();
     }
+  });
+
+  it('scrolls both team histories to the latest round after scoring', async () => {
+    await TestBed.configureTestingModule({
+      imports: [Watten],
+      providers: [provideRouter([])]
+    }).compileComponents();
+    const fixture = TestBed.createComponent(Watten);
+    fixture.detectChanges();
+
+    const roundLists = Array.from(fixture.nativeElement.querySelectorAll<HTMLElement>('.round-list'));
+    for (const roundList of roundLists) {
+      Object.defineProperty(roundList, 'scrollHeight', { configurable: true, value: 500 });
+    }
+
+    fixture.componentInstance.recordScore('left', 2);
+    fixture.detectChanges();
+
+    expect(roundLists.length).toBe(2);
+    expect(roundLists.every(list => list.scrollTop + list.clientHeight >= list.scrollHeight)).toBeTrue();
+    fixture.destroy();
   });
 
   it('strikes a team when it is within two points of winning', () => {

@@ -85,7 +85,7 @@
         <div class="score-fields">
           <button type="button" class="team-field team-left" [class.active]="selectedTeam === 'left'"
             [attr.aria-label]="'Punkte auswählen für ' + teamNames.left" (click)="tapField('left')">
-            <span class="round-list">
+            <span #roundList class="round-list">
               @for (round of rounds; track round.id) {
                 <span class="round-entry" [class.empty-score]="round.left === null" [class.negative-score]="round.left !== null && round.left < 0">
                   @if (round.left !== null) {
@@ -122,7 +122,7 @@
 
           <button type="button" class="team-field team-right" [class.active]="selectedTeam === 'right'"
             [attr.aria-label]="'Punkte auswählen für ' + teamNames.right" (click)="tapField('right')">
-            <span class="round-list">
+            <span #roundList class="round-list">
               @for (round of rounds; track round.id) {
                 <span class="round-entry" [class.empty-score]="round.right === null" [class.negative-score]="round.right !== null && round.right < 0">
                   @if (round.right !== null) {

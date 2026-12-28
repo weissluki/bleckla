@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { AfterViewChecked, Component, ElementRef, QueryList, ViewChildren } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { BrandingFooter } from '../../shared/branding-footer/branding-footer';
@@ -39,7 +39,7 @@ interface ScoreStroke {
   templateUrl: './watten.html',
   styleUrl: './watten.scss',
 })
-export class Watten {
+export class Watten implements AfterViewChecked {
   readonly strokeSlots = [1, 2, 3, 4, 5, 6];
   readonly teamSides: Team[] = ['left', 'right'];
   readonly scoreButtons: RoundPoints[] = [2, 3, 4, 5, 6];
@@ -58,7 +58,10 @@ export class Watten {
   isNamingTeams = false;
   nameError = false;
 
+  @ViewChildren('roundList') private roundLists!: QueryList<ElementRef<HTMLElement>>;
+
   private readonly storageKey = 'watten_game';
+  private scrollToLatestRound = false;
   private readonly numberStrokes: Record<string, readonly string[]> = {
     '-': ['M 5 16 C 9 15 14 16 19 15'],
     '0': ['M 17 4 C 11 1 5 5 4 13 C 2 22 6 29 12 29 C 19 29 22 21 20 12 C 19 8 18 5 17 4'],
@@ -82,6 +85,15 @@ export class Watten {
 
   constructor() {
     this.load();
+    this.scrollToLatestRound = true;
+  }
+
+  ngAfterViewChecked(): void {
+    if (!this.scrollToLatestRound) return;
+    this.scrollToLatestRound = false;
+    for (const roundList of this.roundLists) {
+      roundList.nativeElement.scrollTop = roundList.nativeElement.scrollHeight;
+    }
   }
 
   private load(): void {
@@ -182,6 +194,7 @@ export class Watten {
 
   tapField(team: Team): void {
     if (this.winnerMessage) return;
+    this.scrollToLatestRound = true;
     if (this.selectedTeam !== team) {
       this.selectedTeam = team;
       this.selectedStrokes = 1;
@@ -217,6 +230,7 @@ export class Watten {
       right: team === 'right' ? value : null,
       animate: true
     });
+    this.scrollToLatestRound = true;
     this.totalAnimations[team] = true;
     this.selectedTeam = null;
     this.selectedStrokes = 0;
@@ -265,6 +279,7 @@ export class Watten {
     this.teamNames = { left, right };
     this.nameInputs = { ...this.teamNames };
     this.isNamingTeams = false;
+    this.scrollToLatestRound = true;
     this.nameError = false;
     this.checkWinner();
     this.save();
