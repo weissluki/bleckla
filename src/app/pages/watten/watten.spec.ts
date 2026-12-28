@@ -86,9 +86,12 @@ describe('Watten', () => {
     const fixture = TestBed.createComponent(Watten);
     fixture.detectChanges();
 
-    const roundLists = Array.from(fixture.nativeElement.querySelectorAll<HTMLElement>('.round-list'));
+    const roundLists = Array.from(
+      (fixture.nativeElement as HTMLElement).querySelectorAll<HTMLElement>('.round-list')
+    );
     for (const roundList of roundLists) {
-      Object.defineProperty(roundList, 'scrollHeight', { configurable: true, value: 500 });
+      roundList.style.height = '20px';
+      roundList.style.flex = 'none';
     }
 
     fixture.componentInstance.recordScore('left', 2);
