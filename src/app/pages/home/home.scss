@@ -109,3 +109,16 @@ h1 {
   font-size: .65rem;
   opacity: .45;
 }
+
+.legal-link {
+  position: absolute;
+  left: 14px;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  max-width: 130px;
+  color: var(--ink-color);
+  font-size: .58rem;
+  opacity: .55;
+  text-decoration: none;
+}
+
+.legal-link:focus-visible { opacity: 1; text-decoration: underline; }
