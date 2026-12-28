@@ -1,5 +1,6 @@
 import { Component, isDevMode, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { PwaInstall } from './pwa-install';
 
 @Component({
   selector: 'app-root',
@@ -10,7 +11,7 @@ import { RouterOutlet } from '@angular/router';
 export class App {
   protected readonly title = signal('Vinschger Bleckl');
 
-  constructor() {
+  constructor(_pwaInstall: PwaInstall) {
     if (!isDevMode() && 'serviceWorker' in navigator) {
       void navigator.serviceWorker.register(new URL('sw.js', document.baseURI));
     }

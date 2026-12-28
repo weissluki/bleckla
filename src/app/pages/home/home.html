@@ -5,6 +5,23 @@
     <a routerLink="/sackn" class="menu-btn">Såckn</a>
     <a routerLink="/watten" class="menu-btn">Watten</a>
   </nav>
+  @if (pwaInstall.canInstall()) {
+    <button type="button" class="install-btn" (click)="installApp()">
+      @if (pwaInstall.isIos()) {
+        App installieren
+      } @else {
+        Als App installieren
+      }
+    </button>
+  }
+  @if (pwaInstall.showIosInstructions()) {
+    <div class="install-instructions" role="dialog" aria-label="Installationsanleitung">
+      <button type="button" class="close-instructions" aria-label="Schließen"
+        (click)="pwaInstall.dismissIosInstructions()">×</button>
+      <strong>Auf dem Startbildschirm hinzufügen</strong>
+      <span>Tippe auf Teilen und danach auf „Zum Home-Bildschirm“.</span>
+    </div>
+  }
   <span class="version-label">v0.0.2</span>
   <app-branding-footer />
 </main>
