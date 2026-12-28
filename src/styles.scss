@@ -28,39 +28,47 @@ body {
 
 button, input { font-family: inherit; }
 
+.bleckl { view-transition-name: bleckl-page; }
+
 ::view-transition-group(root),
 ::view-transition-old(root),
 ::view-transition-new(root) {
+  animation: none;
+}
+
+::view-transition-group(bleckl-page),
+::view-transition-old(bleckl-page),
+::view-transition-new(bleckl-page) {
   animation-duration: 760ms;
   animation-timing-function: cubic-bezier(.42, 0, .58, 1);
 }
 
-::view-transition-group(root) {
+::view-transition-group(bleckl-page) {
   perspective: 1400px;
   transform-style: preserve-3d;
 }
 
-::view-transition-old(root),
-::view-transition-new(root) {
+::view-transition-old(bleckl-page),
+::view-transition-new(bleckl-page) {
   mix-blend-mode: normal;
   backface-visibility: hidden;
   transform-origin: center top;
 }
 
-.page-forward::view-transition-old(root) {
+.page-forward::view-transition-old(bleckl-page) {
   z-index: 2;
   animation-name: page-turn-back-old;
 }
 
-.page-forward::view-transition-new(root) {
+.page-forward::view-transition-new(bleckl-page) {
   z-index: 1;
 }
 
-.page-back::view-transition-old(root) {
+.page-back::view-transition-old(bleckl-page) {
   z-index: 1;
 }
 
-.page-back::view-transition-new(root) {
+.page-back::view-transition-new(bleckl-page) {
   z-index: 2;
   animation-name: page-turn-forward-new;
 }
@@ -89,6 +97,12 @@ button, input { font-family: inherit; }
   ::view-transition-group(root),
   ::view-transition-old(root),
   ::view-transition-new(root) {
+    animation-duration: 1ms;
+  }
+
+  ::view-transition-group(bleckl-page),
+  ::view-transition-old(bleckl-page),
+  ::view-transition-new(bleckl-page) {
     animation-duration: 1ms;
   }
 }
