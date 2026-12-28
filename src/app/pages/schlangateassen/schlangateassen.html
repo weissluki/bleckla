@@ -3,10 +3,29 @@
     <button class="header-total left" (click)="openPoints('left')">{{ total('left') }}</button>
     <div class="header-center">
       <a routerLink="/" class="menu-link">☰ Schlångate Assn</a>
-      <button class="max-score" (click)="openMax()">{{ maxPoints }}</button>
       <div class="header-buttons">
-        <button class="action-btn" [class.disabled]="historyStack.length === 0" (click)="undo()">⟲ Zurück</button>
-        <button class="action-btn" (click)="modal = 'reset'">★ Neu</button>
+        <button type="button" class="action-btn max-score" [attr.aria-label]="'Punktelimit ändern, aktuell ' + maxPoints"
+          title="Punktelimit ändern" (click)="openMax()">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M8 4h8v5a4 4 0 0 1-8 0V4Z"></path>
+            <path d="M8 6H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4m-4 1v5m-4 2h8"></path>
+          </svg>
+          <span>{{ maxPoints }}</span>
+        </button>
+        <button type="button" class="action-btn" [disabled]="historyStack.length === 0"
+          aria-label="Letzte Aktion rückgängig machen" title="Rückgängig" (click)="undo()">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m9 14-5-5 5-5"></path>
+            <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H13"></path>
+          </svg>
+        </button>
+        <button type="button" class="action-btn" aria-label="Neues Spiel starten" title="Neues Spiel"
+          (click)="modal = 'reset'">
+          <svg viewBox="0 0 24 24" aria-hidden="true" style="transform:scaleX(-1)">
+            <path d="M3 2v6h6"></path>
+            <path d="M3 13a9 9 0 1 0 2.64-6.36L3 8"></path>
+          </svg>
+        </button>
       </div>
     </div>
     <button class="header-total right" (click)="openPoints('right')">{{ total('right') }}</button>

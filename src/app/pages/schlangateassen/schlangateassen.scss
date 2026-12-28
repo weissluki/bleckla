@@ -3,12 +3,14 @@
 header { display:flex; justify-content:space-between; align-items:center; padding:8px 15px; border-bottom:2px solid #cbd5e1; background:rgba(247,245,238,.9); position:relative; z-index:10; height:85px; flex-shrink:0; width:100%; }
 .header-total { border:0; background:transparent; font:700 2.1rem 'Courier New', monospace; cursor:pointer; width:22%; max-width:75px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; padding:2px 4px; border-radius:4px; }
 .header-total.left { color:var(--left-ink); } .header-total.right { color:var(--right-ink); }
-.header-center { width:56%; flex-shrink:0; display:flex; flex-direction:column; align-items:center; justify-content:center; overflow:hidden; }
+.header-center { width:56%; flex-shrink:0; display:flex; flex-direction:column; align-items:center; justify-content:center; overflow:hidden; gap:2px; }
 .menu-link { margin:0 0 2px; font-size:1.05rem; text-transform:uppercase; color:#64748b; height:20px; text-decoration:none; font-weight:bold; display:inline-flex; align-items:center; white-space:nowrap; }
-.max-score { border:0; background:transparent; font:700 1.25rem 'Courier New', monospace; text-decoration:underline; cursor:pointer; color:var(--ink-color); height:24px; }
-.header-buttons { display:flex; gap:6px; justify-content:center; height:22px; width:100%; }
-.action-btn { font-size:.78rem; color:#64748b; cursor:pointer; border:1px solid #cbd5e1; padding:2px 6px; border-radius:3px; background:#fff; white-space:nowrap; }
-.action-btn.disabled { opacity:.4; pointer-events:none; }
+.header-buttons { display:flex; gap:4px; justify-content:center; height:40px; width:100%; }
+.action-btn { display:flex; width:40px; height:40px; flex-shrink:0; align-items:center; justify-content:center; padding:5px; border:1px solid #cbd5e1; border-radius:4px; background:#fff; color:#64748b; cursor:pointer; }
+.action-btn:disabled { opacity:.4; cursor:default; }
+.action-btn svg { display:block; width:22px; height:22px; flex:0 0 22px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.max-score { width:62px; gap:2px; }
+.max-score span { color:var(--accent-color); font-size:.62rem; font-weight:bold; }
 .content-area { position:relative; flex-grow:1; width:100%; display:flex; flex-direction:column; justify-content:center; overflow:hidden; }
 .svg-layer { width:100%; height:auto; max-height:100%; z-index:2; margin:auto 0; flex-shrink:0; }
 .click-zone { fill:transparent; cursor:pointer; } .click-zone:hover { fill:rgba(0,0,0,.02); }
