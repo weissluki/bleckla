@@ -25,22 +25,26 @@ header { flex-shrink:0; padding:10px 8px; border-bottom:2px solid #cbd5e1; backg
 .target-half { display:flex; min-width:0; flex-direction:column; align-items:center; justify-content:center; line-height:1.1; }
 .target-team { max-width:100%; padding:1px 3px; overflow:hidden; color:#64748b; font-size:.58rem; opacity:.75; text-overflow:ellipsis; text-transform:uppercase; white-space:nowrap; }
 .target-points { font-size:1.58rem; }
-.score-fields { display:grid; flex:1; min-height:0; grid-template-columns:1fr 1fr; }
-.team-field { display:flex; min-width:0; min-height:0; flex-direction:column; align-items:stretch; padding:0; overflow:hidden; border:0; background:transparent; color:var(--ink-color); text-align:center; cursor:pointer; }
+.score-fields { display:flex; flex:1; min-height:0; flex-direction:column; overflow-y:auto; }
+.score-row { display:grid; flex:0 0 33px; grid-template-columns:1fr 1fr; }
+.team-field { display:flex; width:100%; min-width:0; min-height:0; align-items:center; justify-content:center; padding:0; overflow:hidden; border:0; background:transparent; color:var(--ink-color); font:inherit; text-align:center; cursor:pointer; }
+.team-field.team-left { color:var(--left-ink); }
+.team-field.team-right { color:var(--right-ink); }
 .team-field.active { background:rgba(29,78,216,.06); }
 .team-right.active { background:rgba(185,28,28,.06); }
-.round-list { display:flex; flex:1; min-height:0; flex-direction:column; overflow-y:auto; }
-.round-entry { display:flex; min-height:33px; flex-shrink:0; align-items:center; justify-content:center; color:var(--left-ink); font-size:1.12rem; }
-.team-right .round-entry { color:var(--right-ink); }
-.round-entry.empty-score { color:#94a3b8; }
-.round-entry.negative-score { color:var(--accent-color); }
+.team-field.empty-score { color:#94a3b8; }
+.team-field.negative-score { color:var(--accent-color); }
 .pending-entry { background:rgba(255,255,255,.4); }
 .tally-strokes { display:flex; height:25px; align-items:flex-end; justify-content:center; gap:5px; }
 .tally-stroke { height:0; border-left:2px solid var(--left-ink); transition:height .18s ease-out; }
-.team-right .tally-stroke { border-color:var(--right-ink); }
+.team-field.team-right .tally-stroke { border-color:var(--right-ink); }
 .tally-stroke.drawn { height:22px; }
-.team-total { display:flex; flex-shrink:0; align-items:center; justify-content:center; padding:5px 2px; color:var(--left-ink); font-size:1.48rem; font-weight:bold; }
-.team-right .team-total { color:var(--right-ink); }
+.score-totals { display:grid; flex-shrink:0; grid-template-columns:1fr 1fr; border-top:1px solid #cbd5e1; }
+.team-total { display:flex; min-width:0; min-height:42px; align-items:center; justify-content:center; padding:5px 2px; border:0; background:transparent; font-size:1.48rem; font-weight:bold; cursor:pointer; }
+.team-total.team-left { color:var(--left-ink); }
+.team-total.team-right { color:var(--right-ink); }
+.team-total.active { background:rgba(29,78,216,.06); }
+.team-total.team-right.active { background:rgba(185,28,28,.06); }
 .handwritten-number { display:block; width:auto; height:1.16em; overflow:visible; }
 .handwritten-number path { fill:none; stroke:currentColor; stroke-width:4; stroke-linecap:round; stroke-linejoin:round; }
 .handwritten-number.drawing path { stroke-dasharray:120; stroke-dashoffset:120; animation:draw-score-stroke .28s ease-out forwards; }
@@ -70,7 +74,7 @@ header { flex-shrink:0; padding:10px 8px; border-bottom:2px solid #cbd5e1; backg
 @media (max-height:600px) {
   .content-area { gap:4px; padding-top:4px; padding-bottom:calc(46px + env(safe-area-inset-bottom, 0px)); }
   .special-btn { min-height:34px; font-size:.92rem; }
-  .round-entry { min-height:29px; }
+  .score-row { flex-basis:29px; }
   .target-score { height:43px; }
 }
 @media (pointer:coarse) {
@@ -80,7 +84,7 @@ header { flex-shrink:0; padding:10px 8px; border-bottom:2px solid #cbd5e1; backg
   .target-score { height:50px; }
   .target-team { font-size:.62rem; }
   .target-points { font-size:1.64rem; }
-  .round-entry { min-height:34px; }
+  .score-row { flex-basis:34px; }
   .team-total { font-size:1.56rem; }
   .confirm-btn { min-height:44px; }
   .btn { min-height:44px; }

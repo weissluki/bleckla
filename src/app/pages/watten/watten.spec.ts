@@ -78,7 +78,7 @@ describe('Watten', () => {
     }
   });
 
-  it('scrolls both team histories to the latest round after scoring', async () => {
+  it('scrolls both team histories together using one shared scrollbar', async () => {
     await TestBed.configureTestingModule({
       imports: [Watten],
       providers: [provideRouter([])]
@@ -86,19 +86,21 @@ describe('Watten', () => {
     const fixture = TestBed.createComponent(Watten);
     fixture.detectChanges();
 
-    const roundLists = Array.from(
-      (fixture.nativeElement as HTMLElement).querySelectorAll<HTMLElement>('.round-list')
+    const scoreLists = Array.from(
+      (fixture.nativeElement as HTMLElement).querySelectorAll<HTMLElement>('.score-fields')
     );
-    for (const roundList of roundLists) {
-      roundList.style.height = '20px';
-      roundList.style.flex = 'none';
-    }
+    expect(scoreLists.length).toBe(1);
+    expect(fixture.nativeElement.querySelector('.round-list')).toBeNull();
+    scoreLists[0].style.height = '20px';
+    scoreLists[0].style.flex = 'none';
 
     fixture.componentInstance.recordScore('left', 2);
+    fixture.componentInstance.recordScore('right', 3);
+    fixture.componentInstance.recordScore('left', 4);
     fixture.detectChanges();
 
-    expect(roundLists.length).toBe(2);
-    expect(roundLists.every(list => list.scrollTop + list.clientHeight >= list.scrollHeight)).toBeTrue();
+    expect(scoreLists[0].scrollTop).toBeGreaterThan(0);
+    expect(scoreLists[0].scrollTop + scoreLists[0].clientHeight).toBe(scoreLists[0].scrollHeight);
     fixture.destroy();
   });
 

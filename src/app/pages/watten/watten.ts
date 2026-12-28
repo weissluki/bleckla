@@ -1,4 +1,4 @@
-import { AfterViewChecked, Component, ElementRef, QueryList, ViewChildren } from '@angular/core';
+import { AfterViewChecked, Component, ElementRef, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { BrandingFooter } from '../../shared/branding-footer/branding-footer';
@@ -58,7 +58,7 @@ export class Watten implements AfterViewChecked {
   isNamingTeams = false;
   nameError = false;
 
-  @ViewChildren('roundList') private roundLists!: QueryList<ElementRef<HTMLElement>>;
+  @ViewChild('roundList') private roundList!: ElementRef<HTMLElement>;
 
   private readonly storageKey = 'watten_game';
   private scrollToLatestRound = false;
@@ -89,11 +89,9 @@ export class Watten implements AfterViewChecked {
   }
 
   ngAfterViewChecked(): void {
-    if (!this.scrollToLatestRound) return;
+    if (!this.scrollToLatestRound || !this.roundList) return;
     this.scrollToLatestRound = false;
-    for (const roundList of this.roundLists) {
-      roundList.nativeElement.scrollTop = roundList.nativeElement.scrollHeight;
-    }
+    this.roundList.nativeElement.scrollTop = this.roundList.nativeElement.scrollHeight;
   }
 
   private load(): void {
