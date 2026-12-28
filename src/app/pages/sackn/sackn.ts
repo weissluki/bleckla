@@ -19,7 +19,7 @@ export class Sackn {
   historyStack: Player[][] = [];
   isSetupActive = false;
   savedNamesMaster = ['', '', '', '', ''];
-  modal: 'reset' | 'changeCount' | 'winner' | null = null;
+  modal: 'players' | 'reset' | 'changeCount' | 'winner' | null = null;
   winnerText = '';
 
   constructor() { this.init(); }
@@ -80,15 +80,23 @@ export class Sackn {
   }
 
   requestCount(num: number): void {
-    if (num === this.playerCount && !this.isSetupActive) return;
+    if (num === this.playerCount) {
+      this.modal = this.isSetupActive ? 'players' : null;
+      return;
+    }
     this.pendingPlayerCount = num;
     if (this.isSetupActive) {
       this.playerCount = num;
       this.generateFresh();
       this.save();
+      this.modal = 'players';
     } else {
       this.modal = 'changeCount';
     }
+  }
+
+  cancelCountChange(): void {
+    this.modal = 'players';
   }
 
   confirmCount(): void {
@@ -146,15 +154,16 @@ export class Sackn {
     this.save();
   }
 
-  sackClick(pIndex: number, sIndex: number, event: Event): void {
-    event.stopPropagation();
-    const player = this.players[pIndex];
-    if (player.finished || player.sacks[sIndex].crossed) return;
-    this.saveState();
-    player.sacks[sIndex].crossed = true;
-    player.sacks[sIndex].animateCross = true;
-    if (player.ticks === 5 && !player.sacks.some(s => !s.crossed)) this.finish(player);
-    this.save();
+  crossedSackCount(player: Player): number {
+    return player.sacks.filter(sack => sack.crossed).length;
+  }
+
+  hasAnimatingCross(player: Player): boolean {
+    return player.sacks.some(sack => sack.animateCross);
+  }
+
+  finishCrossAnimation(player: Player): void {
+    player.sacks.forEach(sack => sack.animateCross = false);
   }
 
   private finish(player: Player): void {

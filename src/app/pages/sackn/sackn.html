@@ -1,18 +1,41 @@
 <main class="bleckl">
   <header>
     <div class="header-top">
-      <button class="action-btn" (click)="toggleNames()">Namen ✎</button>
+      <div class="header-leading">
+        <button type="button" class="action-btn" [attr.aria-label]="isSetupActive ? 'Namen speichern' : 'Namen bearbeiten'"
+          [title]="isSetupActive ? 'Namen speichern' : 'Namen bearbeiten'" (click)="toggleNames()">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3 17v4h4Z"></path>
+            <path d="m15 5 4 4"></path>
+          </svg>
+        </button>
+        <button type="button" class="action-btn player-count-btn" [attr.aria-label]="'Spielerzahl wählen, aktuell ' + playerCount"
+          title="Spielerzahl wählen" (click)="modal = 'players'">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="10" cy="7" r="4"></circle>
+            <path d="M20 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+          <span class="player-count-badge">{{ playerCount }}</span>
+        </button>
+      </div>
       <div class="header-title-container"><a routerLink="/" class="menu-link">☰ Såckn</a></div>
       <div class="header-actions">
-        <button class="action-btn" [class.disabled]="historyStack.length === 0 || isSetupActive" (click)="undo()">⟲ Zurück</button>
-        <button class="action-btn" (click)="modal = 'reset'">★ Neu</button>
+        <button type="button" class="action-btn" [disabled]="historyStack.length === 0 || isSetupActive"
+          aria-label="Letzte Aktion rückgängig machen" title="Rückgängig" (click)="undo()">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m9 14-5-5 5-5"></path>
+            <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H13"></path>
+          </svg>
+        </button>
+        <button type="button" class="action-btn" aria-label="Neues Spiel starten" title="Neues Spiel" (click)="modal = 'reset'">
+          <svg viewBox="0 0 24 24" aria-hidden="true" style="transform:scaleX(-1)">
+            <path d="M3 2v6h6"></path>
+            <path d="M3 13a9 9 0 1 0 2.64-6.36L3 8"></path>
+          </svg>
+        </button>
       </div>
-    </div>
-    <div class="setup-row">
-      <span>Spieler:</span>
-      @for (count of [2,3,4,5]; track count) {
-        <button class="count-btn" [class.active]="playerCount === count" (click)="requestCount(count)">{{ count }}</button>
-      }
     </div>
   </header>
 
@@ -35,7 +58,7 @@
           <div class="player-row" [class.finished]="player.finished">
             <div class="visual-container">
               <div class="player-name-display">{{ player.name }}</div>
-              <div class="visual-box" (click)="boxClick($index)">
+              <div class="visual-box" (click)="boxClick(pIndex)">
                 <svg width="110" height="110" viewBox="0 0 100 100">
                   <line x1="10" y1="10" x2="90" y2="90" stroke="#a18262" stroke-width="5" stroke-linecap="round" />
                   <line x1="90" y1="10" x2="10" y2="90" stroke="#a18262" stroke-width="5" stroke-linecap="round" />
@@ -48,18 +71,44 @@
               </div>
             </div>
             <div class="controls-container">
-              <div class="sack-container">
-                @for (sack of player.sacks; track $index; let sIndex = $index) {
-                  <div (click)="sackClick(pIndex, sIndex, $event)">
-                    <svg class="sack-icon" [class.crossed]="sack.crossed" viewBox="0 0 40 45">
-                      <path d="M 20,4 C 17,4 17,8 15,10 C 9,14 6,22 8,32 C 10,39 16,41 20,41 C 24,41 30,39 32,32 C 34,22 31,14 25,10 C 23,8 23,4 20,4 Z" pathLength="1" [class.drawing]="sack.animateOutline" (animationend)="sack.animateOutline = false" [attr.opacity]="sack.crossed ? 0.25 : null" />
-                      <circle cx="20" cy="7" r="2" [attr.fill]="sack.crossed ? 'var(--ink-color)' : 'var(--ink-color)'" [attr.opacity]="sack.crossed ? 0.25 : null" />
-                      @if (sack.crossed) { <line x1="3" y1="40" x2="37" y2="5" pathLength="1" [class.drawing]="sack.animateCross" (animationend)="sack.animateCross = false" stroke="#851414" stroke-width="5" stroke-linecap="round" /> }
-                    </svg>
-                  </div>
+              <div class="sack-container" [class.has-sacks]="player.sacks.length > 0">
+                @if (player.sacks.length > 0) {
+                  <button type="button" class="sack-hitbox"
+                    [attr.aria-label]="player.sacks.length + (player.sacks.length === 1 ? ' Sack, ' : ' Säcke, ') + crossedSackCount(player) + ' gestrichen. Nächsten Strich für ' + player.name + ' markieren'"
+                    (click)="boxClick(pIndex)">
+                    @if (player.sacks.length < 6) {
+                      @for (sack of player.sacks; track $index) {
+                        <svg class="sack-icon" viewBox="0 0 40 45" aria-hidden="true">
+                          <path d="M 20,4 C 17,4 17,8 15,10 C 9,14 6,22 8,32 C 10,39 16,41 20,41 C 24,41 30,39 32,32 C 34,22 31,14 25,10 C 23,8 23,4 20,4 Z"
+                            pathLength="1" [class.drawing]="sack.animateOutline" (animationend)="sack.animateOutline = false"
+                            [attr.opacity]="sack.crossed ? 0.25 : null" />
+                          <circle cx="20" cy="7" r="2" fill="var(--ink-color)" [attr.opacity]="sack.crossed ? 0.25 : null" />
+                          @if (sack.crossed) {
+                            <line x1="3" y1="40" x2="37" y2="5" pathLength="1" [class.drawing]="sack.animateCross"
+                              (animationend)="sack.animateCross = false" stroke="#851414" stroke-width="5" stroke-linecap="round" />
+                          }
+                        </svg>
+                      }
+                    } @else {
+                      <span class="sack-summary">
+                        <span class="sack-stack">
+                          <span class="sack-count">{{ player.sacks.length }}</span>
+                          <svg class="sack-icon summary-icon" viewBox="0 0 40 45" aria-hidden="true">
+                            <path d="M 20,4 C 17,4 17,8 15,10 C 9,14 6,22 8,32 C 10,39 16,41 20,41 C 24,41 30,39 32,32 C 34,22 31,14 25,10 C 23,8 23,4 20,4 Z" />
+                            <circle cx="20" cy="7" r="2" fill="var(--ink-color)" />
+                          </svg>
+                        </span>
+                        <svg class="summary-separator" viewBox="0 0 12 24" aria-hidden="true">
+                          <line x1="2" y1="21" x2="10" y2="3" pathLength="1"
+                            [class.drawing]="hasAnimatingCross(player)" (animationend)="finishCrossAnimation(player)" />
+                        </svg>
+                        <span class="crossed-count">{{ crossedSackCount(player) }}</span>
+                      </span>
+                    }
+                  </button>
                 }
               </div>
-              @if (!player.finished) { <button class="btn-add-sack" (click)="addSack($index)">+ Sack</button> }
+              @if (!player.finished) { <button type="button" class="btn-add-sack" (click)="addSack(pIndex)">+ Såck</button> }
             </div>
             @if (player.finished) { <div class="rank-badge">{{ player.rank }}.</div> }
           </div>
@@ -72,5 +121,19 @@
 </main>
 
 <div class="modal-overlay" [class.active]="modal === 'reset'"><div class="modal"><h3>Neues Spiel?</h3><p>Aktuelle Striche gehen verloren.</p><div class="modal-buttons"><button class="btn" (click)="modal = null">Nein</button><button class="btn btn-confirm" (click)="reset()">Ja</button></div></div></div>
-<div class="modal-overlay" [class.active]="modal === 'changeCount'"><div class="modal"><h3>Spieleranzahl ändern?</h3><p>Das aktuelle Spiel wird zurückgesetzt. Bereits vergebene Namen bleiben erhalten!</p><div class="modal-buttons"><button class="btn" (click)="modal = null">Abbrechen</button><button class="btn btn-confirm" (click)="confirmCount()">Ja</button></div></div></div>
+<div class="modal-overlay" [class.active]="modal === 'players'">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="player-count-title">
+    <h3 id="player-count-title">Spielerzahl</h3>
+    <p>Wie viele Spieler machen mit?</p>
+    <div class="player-count-options">
+      @for (count of [2,3,4,5]; track count) {
+        <button type="button" class="count-btn" [class.active]="playerCount === count" (click)="requestCount(count)">
+          {{ count }} Spieler
+        </button>
+      }
+    </div>
+    <button type="button" class="btn cancel-btn" (click)="modal = null">Schließen</button>
+  </div>
+</div>
+<div class="modal-overlay" [class.active]="modal === 'changeCount'"><div class="modal"><h3>Spieleranzahl ändern?</h3><p>Das aktuelle Spiel wird zurückgesetzt. Bereits vergebene Namen bleiben erhalten!</p><div class="modal-buttons"><button class="btn" (click)="cancelCountChange()">Abbrechen</button><button class="btn btn-confirm" (click)="confirmCount()">Ja</button></div></div></div>
 <div class="modal-overlay" [class.active]="modal === 'winner'"><div class="modal"><h3>Spiel Vorbei!</h3><p style="white-space:pre-line">{{ winnerText }}</p><button class="btn btn-confirm full" (click)="modal = null">Ok</button></div></div>
