@@ -31,6 +31,8 @@ interface TickMark {
   styleUrl: './schlangateassen.scss',
 })
 export class Schlangateassen {
+  readonly minTargetPoints = 100;
+  readonly maxTargetPoints = 5000;
   maxPoints = 1000;
   selectedTeam: Team = 'left';
   targetFieldType: DirectType = 'gute';
@@ -56,7 +58,12 @@ export class Schlangateassen {
     const savedMax = localStorage.getItem('schlagnate_maxPoints');
     const savedHistory = localStorage.getItem('schlagnate_historyStack');
     if (savedData) this.teamData = JSON.parse(savedData);
-    if (savedMax) this.maxPoints = parseInt(savedMax, 10);
+    if (savedMax !== null) {
+      const parsedMax = Number(savedMax);
+      if (Number.isInteger(parsedMax)) {
+        this.maxPoints = Math.min(this.maxTargetPoints, Math.max(this.minTargetPoints, parsedMax));
+      }
+    }
     if (savedHistory) this.historyStack = JSON.parse(savedHistory);
     this.maxInput = this.maxPoints;
     this.calculate();
@@ -237,14 +244,19 @@ export class Schlangateassen {
 
   openMax(): void {
     this.maxInput = this.maxPoints;
+    this.inputError = false;
     this.modal = 'max';
   }
 
   submitMax(): void {
-    if (!Number.isNaN(this.maxInput) && this.maxInput > 0) {
-      this.maxPoints = this.maxInput;
-      this.save();
+    if (!Number.isInteger(this.maxInput) || this.maxInput < this.minTargetPoints || this.maxInput > this.maxTargetPoints) {
+      this.inputError = true;
+      return;
     }
+
+    this.maxPoints = this.maxInput;
+    this.inputError = false;
+    this.save();
     this.modal = null;
   }
 

@@ -34,6 +34,7 @@ header { display:flex; justify-content:space-between; align-items:center; paddin
 .modal h3 { margin:0 0 5px; font-size:1.1rem; text-transform:uppercase; } .modal p { font-size:1rem; margin:0 0 20px; line-height:1.4; }
 .modal input { width:100%; padding:10px; background:transparent; border:none; border-bottom:2px dashed #475569; color:var(--ink-color); font-size:1.5rem; text-align:center; margin-bottom:15px; outline:none; }
 .modal input.input-error { border-bottom-color:#851414; background:rgba(133,20,20,.05); animation:shake .2s ease-in-out 0s 2; }
+.modal .validation-error { color:#851414; font-size:.8rem; margin:-7px 0 12px; }
 @keyframes shake { 25%{transform:translateX(-5px)} 75%{transform:translateX(5px)} }
 .modal-buttons { display:flex; gap:10px; }
 .btn { flex:1; padding:11px; border:1px solid #475569; background:transparent; font-weight:bold; cursor:pointer; border-radius:3px; height:44px; }

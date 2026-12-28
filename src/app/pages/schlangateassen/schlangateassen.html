@@ -80,7 +80,10 @@
 </div>
 
 <div class="modal-overlay" [class.active]="modal === 'max'">
-  <div class="modal"><h3>Spielen bis</h3><input type="number" [(ngModel)]="maxInput" inputmode="numeric" (keydown.enter)="submitMax()">
+  <div class="modal"><h3>Spielen bis</h3><input type="number" [(ngModel)]="maxInput" [min]="minTargetPoints"
+      [max]="maxTargetPoints" step="1" placeholder="100 - 5000" inputmode="numeric"
+      [class.input-error]="inputError" (keydown.enter)="submitMax()">
+    @if (inputError) { <p class="validation-error" role="alert">Bitte eine ganze Zahl zwischen {{ minTargetPoints }} und {{ maxTargetPoints }} eingeben.</p> }
     <div class="modal-buttons"><button class="btn" (click)="modal = null">Zurück</button><button class="btn btn-confirm" (click)="submitMax()">Speichern</button></div>
   </div>
 </div>
