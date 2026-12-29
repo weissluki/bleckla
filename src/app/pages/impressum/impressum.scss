@@ -22,7 +22,7 @@ h1 { margin:0; font-size:clamp(.65rem, 3.5vw, 1.05rem); line-height:20px; }
 .action-btn svg { display:block; width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
 .easter-egg { position:absolute; top:calc(100% + 8px); right:12px; z-index:10; display:flex; width:min(320px, calc(100vw - 24px)); min-height:66px; align-items:center; justify-content:center; padding:10px 40px 10px 10px; border:1px solid #cbd5e1; border-radius:4px; background:var(--paper-color); box-shadow:5px 5px 20px rgba(0,0,0,.2); }
 .egg-scene { display:flex; min-width:0; align-items:center; justify-content:center; gap:3px; }
-.hoi-writing { flex:0 0 clamp(80px, 31vw, 98px); width:clamp(80px, 31vw, 98px); height:auto; overflow:visible; fill:none; stroke:var(--accent-color); stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round; }
+.hoi-writing { flex:0 0 clamp(116px, 43vw, 134px); width:clamp(116px, 43vw, 134px); height:auto; overflow:visible; fill:none; stroke:var(--accent-color); stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round; }
 .hoi-stroke { stroke-dasharray:1; stroke-dashoffset:1; animation:draw-hoi-stroke .16s ease-out both; }
 .hoi-stroke:nth-child(1) { animation-delay:0s; }
 .hoi-stroke:nth-child(2) { animation-delay:.16s; }
@@ -31,13 +31,14 @@ h1 { margin:0; font-size:clamp(.65rem, 3.5vw, 1.05rem); line-height:20px; }
 .hoi-stroke:nth-child(5) { animation-delay:.64s; }
 .hoi-stroke:nth-child(6) { animation-delay:.8s; }
 .hoi-stroke:nth-child(7) { animation-delay:.96s; }
-.egg-text { flex-shrink:0; font-size:clamp(.55rem, 3.2vw, .8rem); font-weight:bold; opacity:0; white-space:nowrap; animation:show-egg-text .2s ease-out 1.2s forwards; }
+.hoi-stroke:nth-child(8) { animation-delay:1.12s; }
+.hoi-stroke:nth-child(9), .hoi-stroke:nth-child(10) { animation-delay:1.28s; }
+.hoi-stroke:nth-child(11) { animation-delay:1.44s; }
 .screen-reader-only { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
 .easter-egg button { position:absolute; top:50%; right:5px; width:32px; height:32px; transform:translateY(-50%); border:1px solid #cbd5e1; border-radius:4px; background:#fff; color:#64748b; font-size:1.2rem; cursor:pointer; }
 @keyframes draw-hoi-stroke { to { stroke-dashoffset:0; } }
-@keyframes show-egg-text { to { opacity:1; } }
 @media (prefers-reduced-motion: reduce) {
-  .hoi-stroke, .egg-text { animation-duration:1ms; animation-delay:0ms; }
+  .hoi-stroke { animation-duration:1ms; animation-delay:0ms; }
 }
 
 .legal-content {

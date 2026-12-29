@@ -37,8 +37,17 @@ function replaceExactlyOnce(content, oldValue, newValue, filePath) {
 
 const home = fs.readFileSync(homePath, 'utf8');
 const worker = fs.readFileSync(workerPath, 'utf8');
-const oldHomeVersion = `<span class="version-label">v${currentVersion}</span>`;
+const homeVersionMatches = [
+  ...home.matchAll(/<span class="version-label">(Beta )?v(\d+\.\d+\.\d+)<\/span>/g),
+];
 const oldCacheName = `const CACHE_NAME = 'vinschgerbleckl-${currentVersion}';`;
+
+if (homeVersionMatches.length !== 1 || homeVersionMatches[0][2] !== currentVersion) {
+  throw new Error('Expected exactly one current version label in home.html.');
+}
+
+const oldHomeVersion = homeVersionMatches[0][0];
+const newHomeVersion = oldHomeVersion.replace(`v${currentVersion}`, `v${nextVersion}`);
 
 const updates = [
   {
@@ -61,12 +70,7 @@ const updates = [
   },
   {
     path: homePath,
-    content: replaceExactlyOnce(
-      home,
-      oldHomeVersion,
-      `<span class="version-label">v${nextVersion}</span>`,
-      homePath,
-    ),
+    content: replaceExactlyOnce(home, oldHomeVersion, newHomeVersion, homePath),
   },
   {
     path: workerPath,

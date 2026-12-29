@@ -10,9 +10,9 @@
     </button>
     @if (showEasterEgg) {
       <div class="easter-egg" role="status">
-        <span class="screen-reader-only">HOI:suachsch eppas?</span>
+        <span class="screen-reader-only">HOI mit Smiley</span>
         <div class="egg-scene" aria-hidden="true">
-          <svg class="hoi-writing" viewBox="0 0 80 32">
+          <svg class="hoi-writing" viewBox="0 0 116 32">
             <path class="hoi-stroke" d="M5 3 C5 11 4 21 5 29" pathLength="1" />
             <path class="hoi-stroke" d="M5 16 C10 15 17 15 22 16" pathLength="1" />
             <path class="hoi-stroke" d="M22 3 C22 11 22 21 23 29" pathLength="1" />
@@ -20,8 +20,11 @@
             <path class="hoi-stroke" d="M55 4 C61 4 67 4 73 3" pathLength="1" />
             <path class="hoi-stroke" d="M64 4 C63 12 63 21 64 28" pathLength="1" />
             <path class="hoi-stroke" d="M56 28 C62 29 68 29 74 28" pathLength="1" />
+            <path class="hoi-stroke" d="M100 3 C93.4 3 88 8.8 88 16 C88 23.2 93.4 29 100 29 C106.6 29 112 23.2 112 16 C112 8.8 106.6 3 100 3Z" pathLength="1" />
+            <path class="hoi-stroke" d="M95 12.5 L95 13.5" pathLength="1" />
+            <path class="hoi-stroke" d="M105 12.5 L105 13.5" pathLength="1" />
+            <path class="hoi-stroke" d="M94 18 C97 22.5 103 22.5 106 18" pathLength="1" />
           </svg>
-          <span class="egg-text">:suachsch eppas?</span>
         </div>
         <button type="button" aria-label="Osterei schließen" (click)="showEasterEgg = false">×</button>
       </div>
