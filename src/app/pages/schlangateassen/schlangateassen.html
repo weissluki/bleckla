@@ -83,6 +83,12 @@
   <div class="modal"><h3>Spielen bis</h3><input type="number" [(ngModel)]="maxInput" [min]="minTargetPoints"
       [max]="maxTargetPoints" step="1" placeholder="100 - 5000" inputmode="numeric"
       [class.input-error]="inputError" (keydown.enter)="submitMax()">
+    <div class="target-presets" aria-label="Vordefinierte Punktziele">
+      @for (points of targetPointPresets; track points) {
+        <button type="button" class="btn" [class.btn-confirm]="maxInput === points"
+          (click)="selectMaxPreset(points)">{{ points }}</button>
+      }
+    </div>
     @if (inputError) { <p class="validation-error" role="alert">Bitte eine ganze Zahl zwischen {{ minTargetPoints }} und {{ maxTargetPoints }} eingeben.</p> }
     <div class="modal-buttons"><button class="btn" (click)="modal = null">Zurück</button><button class="btn btn-confirm" (click)="submitMax()">Speichern</button></div>
   </div>

@@ -36,6 +36,8 @@ header { display:flex; justify-content:space-between; align-items:center; paddin
 .modal input.input-error { border-bottom-color:#851414; background:rgba(133,20,20,.05); animation:shake .2s ease-in-out 0s 2; }
 .modal .validation-error { color:#851414; font-size:.8rem; margin:-7px 0 12px; }
 @keyframes shake { 25%{transform:translateX(-5px)} 75%{transform:translateX(5px)} }
+.target-presets { display:flex; gap:6px; margin:-5px 0 12px; }
+.target-presets .btn { height:40px; padding:8px 4px; }
 .modal-buttons { display:flex; gap:10px; }
 .btn { flex:1; padding:11px; border:1px solid #475569; background:transparent; font-weight:bold; cursor:pointer; border-radius:3px; height:44px; }
 .btn-confirm { background:var(--ink-color); color:var(--paper-color); } .btn-danger { background:#851414; color:#f7f5ee; border-color:#851414; } .full { width:100%; }

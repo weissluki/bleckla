@@ -33,6 +33,7 @@ interface TickMark {
 export class Schlangateassen {
   readonly minTargetPoints = 100;
   readonly maxTargetPoints = 5000;
+  readonly targetPointPresets = [1000, 750, 500];
   maxPoints = 1000;
   selectedTeam: Team = 'left';
   targetFieldType: DirectType = 'gute';
@@ -246,6 +247,11 @@ export class Schlangateassen {
     this.maxInput = this.maxPoints;
     this.inputError = false;
     this.modal = 'max';
+  }
+
+  selectMaxPreset(value: number): void {
+    this.maxInput = value;
+    this.inputError = false;
   }
 
   submitMax(): void {

@@ -41,6 +41,20 @@ describe('Schlangateassen', () => {
     expect(new Schlangateassen().maxPoints).toBe(5000);
   });
 
+  it('fills the custom target input from a preset', () => {
+    const game = new Schlangateassen();
+    game.openMax();
+    game.inputError = true;
+
+    game.selectMaxPreset(750);
+
+    expect(game.maxInput).toBe(750);
+    expect(game.inputError).toBeFalse();
+    expect(game.modal).toBe('max');
+    game.submitMax();
+    expect(game.maxPoints).toBe(750);
+  });
+
   it('clamps saved point targets to the allowed range', () => {
     for (const [value, expected] of [[50, 100], [6000, 5000]]) {
       clearStorage();
