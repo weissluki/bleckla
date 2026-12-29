@@ -10,10 +10,16 @@
     </button>
     @if (showEasterEgg) {
       <div class="easter-egg" role="status">
-        <span aria-hidden="true">🥚</span>
-        <div>
-          <strong>Schummel-Ei!</strong>
-          <p>Das Ei behauptet, seine Schale zählt als fünf Striche. Die Hühner fordern Videobeweis.</p>
+        <span class="screen-reader-only">Ein Ei malt heimlich fünf Striche auf den Spielstand.</span>
+        <div class="egg-scene" aria-hidden="true">
+          <span class="egg-character">🥚</span>
+          <svg class="egg-tally" viewBox="0 0 58 38">
+            <line class="egg-tally-stroke" x1="5" y1="5" x2="5" y2="33" pathLength="1" />
+            <line class="egg-tally-stroke" x1="16" y1="5" x2="16" y2="33" pathLength="1" />
+            <line class="egg-tally-stroke" x1="27" y1="5" x2="27" y2="33" pathLength="1" />
+            <line class="egg-tally-stroke" x1="38" y1="5" x2="38" y2="33" pathLength="1" />
+            <line class="egg-tally-stroke tally-cross" x1="2" y1="31" x2="42" y2="7" pathLength="1" />
+          </svg>
         </div>
         <button type="button" aria-label="Osterei schließen" (click)="showEasterEgg = false">×</button>
       </div>
