@@ -36,7 +36,7 @@ button, input { font-family: inherit; }
 .setup-name-input { border:none; outline:none; font-size:1.1rem; font-weight:bold; color:var(--ink-color); width:100%; background:transparent; }
 .btn-start-game { min-height:44px; padding:10px 24px; border:1px solid var(--ink-color); border-radius:3px; background:var(--ink-color); color:var(--paper-color); font-size:.95rem; font-weight:bold; text-transform:uppercase; cursor:pointer; }
 
-:root .modal-overlay.active { padding-top:14vh; }
+:root .modal-overlay { padding-top:14vh; }
 :root .modal.restart-modal { width:85%; max-width:320px; padding:20px; border:1px solid #cbd5e1; border-radius:4px; text-align:center; }
 :root .modal.restart-modal h3 { margin:0 0 10px; color:var(--accent-color); font-size:1.1rem; text-transform:uppercase; }
 :root .modal.restart-modal p { margin:0 0 18px; font-size:.95rem; }
