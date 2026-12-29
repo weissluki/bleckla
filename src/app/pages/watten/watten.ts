@@ -1,11 +1,11 @@
-import { AfterViewChecked, Component, ElementRef, ViewChild } from '@angular/core';
+import { AfterViewChecked, Component, ElementRef, QueryList, ViewChild, ViewChildren } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { BrandingFooter } from '../../shared/branding-footer/branding-footer';
 
 type Team = 'left' | 'right';
 type TeamSelection = Team | null;
-type RoundPoints = 1 | 2 | 3 | 4 | 5 | 6;
+type RoundPoints = 2 | 3 | 4 | 5 | 6;
 type ScoreValue = -2 | RoundPoints;
 type WattenModal = 'max' | 'reset' | null;
 
@@ -59,9 +59,12 @@ export class Watten implements AfterViewChecked {
   nameError = false;
 
   @ViewChild('roundList') private roundList!: ElementRef<HTMLElement>;
+  @ViewChildren('nameInput') private nameInputElements!: QueryList<ElementRef<HTMLInputElement>>;
 
   private readonly storageKey = 'watten_game';
   private scrollToLatestRound = false;
+  private previousNamingState: boolean | null = null;
+  private focusedNameInput: HTMLInputElement | null = null;
   private readonly numberStrokes: Record<string, readonly string[]> = {
     '-': ['M 5 16 C 9 15 14 16 19 15'],
     '0': ['M 17 4 C 11 1 5 5 4 13 C 2 22 6 29 12 29 C 19 29 22 21 20 12 C 19 8 18 5 17 4'],
@@ -89,6 +92,15 @@ export class Watten implements AfterViewChecked {
   }
 
   ngAfterViewChecked(): void {
+    if (this.isNamingTeams !== this.previousNamingState) {
+      this.previousNamingState = this.isNamingTeams;
+      this.focusedNameInput?.blur();
+      this.focusedNameInput = null;
+      if (this.isNamingTeams) {
+        this.focusedNameInput = this.nameInputElements.first?.nativeElement ?? null;
+        this.focusedNameInput?.focus();
+      }
+    }
     if (!this.scrollToLatestRound || !this.roundList) return;
     this.scrollToLatestRound = false;
     this.roundList.nativeElement.scrollTop = this.roundList.nativeElement.scrollHeight;
@@ -195,10 +207,17 @@ export class Watten implements AfterViewChecked {
     this.scrollToLatestRound = true;
     if (this.selectedTeam !== team) {
       this.selectedTeam = team;
-      this.selectedStrokes = 1;
+      this.selectedStrokes = 2;
       return;
     }
     this.selectedStrokes = Math.min(this.selectedStrokes + 1, 6);
+  }
+
+  tapScoreboard(event: MouseEvent): void {
+    const scoreboard = event.currentTarget;
+    if (!(scoreboard instanceof HTMLElement)) return;
+    const bounds = scoreboard.getBoundingClientRect();
+    this.tapField(event.clientX < bounds.left + bounds.width / 2 ? 'left' : 'right');
   }
 
   confirmSelection(): void {
@@ -247,7 +266,7 @@ export class Watten implements AfterViewChecked {
   }
 
   private isRoundPoints(value: number): value is RoundPoints {
-    return this.strokeSlots.includes(value);
+    return Number.isInteger(value) && value >= 2 && value <= 6;
   }
 
   toggleFourPointRound(): void {
@@ -262,14 +281,21 @@ export class Watten implements AfterViewChecked {
       this.saveNames();
       return;
     }
-    this.nameInputs = { ...this.teamNames };
+    this.nameInputs = {
+      left: this.teamNames.left === 'Team 1' ? '' : this.teamNames.left,
+      right: this.teamNames.right === 'Team 2' ? '' : this.teamNames.right
+    };
     this.nameError = false;
     this.isNamingTeams = true;
   }
 
   saveNames(): void {
-    const left = this.nameInputs.left.trim();
-    const right = this.nameInputs.right.trim();
+    const useDefaultNames = !this.nameInputs.left.trim()
+      && !this.nameInputs.right.trim()
+      && this.teamNames.left === 'Team 1'
+      && this.teamNames.right === 'Team 2';
+    const left = this.nameInputs.left.trim() || (useDefaultNames ? 'Team 1' : '');
+    const right = this.nameInputs.right.trim() || (useDefaultNames ? 'Team 2' : '');
     if (!left || !right) {
       this.nameError = true;
       return;

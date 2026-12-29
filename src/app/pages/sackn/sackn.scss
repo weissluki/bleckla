@@ -43,7 +43,7 @@ header { padding:10px 12px; border-bottom:2px solid #cbd5e1; background:rgba(247
   .content-area[data-players="5"] .player-row:nth-child(2),
   .content-area[data-players="5"] .player-row:nth-child(4) { transform:translateX(clamp(-14px, -3vw, -8px)); }
 }
-.modal-overlay { position:fixed; inset:0; height:100dvh; background:rgba(0,0,0,.4); z-index:100; display:flex; justify-content:center; align-items:flex-start; padding-top:15vh; opacity:0; pointer-events:none; transition:opacity .15s ease; }
+.modal-overlay { position:fixed; inset:0; height:100dvh; background:rgba(0,0,0,.4); z-index:100; display:flex; justify-content:center; align-items:flex-start; opacity:0; pointer-events:none; transition:opacity .15s ease; }
 .modal-overlay.active { opacity:1; pointer-events:auto; }
 .modal { background:var(--paper-color); border:1px solid #cbd5e1; padding:20px; width:85%; max-width:300px; text-align:center; border-radius:4px; box-shadow:5px 5px 20px rgba(0,0,0,.2); }
 .modal h3 { margin:0 0 10px; font-size:1.2rem; text-transform:uppercase; color:var(--accent-color); }

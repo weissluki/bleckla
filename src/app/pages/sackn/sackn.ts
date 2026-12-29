@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { AfterViewChecked, Component, ElementRef, QueryList, ViewChildren } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { BrandingFooter } from '../../shared/branding-footer/branding-footer';
@@ -12,7 +12,7 @@ interface Player { name: string; ticks: number; animatingTick: number | null; sa
   templateUrl: './sackn.html',
   styleUrl: './sackn.scss',
 })
-export class Sackn {
+export class Sackn implements AfterViewChecked {
   playerCount = 4;
   pendingPlayerCount = 4;
   players: Player[] = [];
@@ -21,8 +21,23 @@ export class Sackn {
   savedNamesMaster = ['', '', '', '', ''];
   modal: 'players' | 'reset' | 'changeCount' | 'winner' | null = null;
   winnerText = '';
+  @ViewChildren('nameInput') private nameInputElements!: QueryList<ElementRef<HTMLInputElement>>;
+
+  private previousSetupState: boolean | null = null;
+  private focusedNameInput: HTMLInputElement | null = null;
 
   constructor() { this.init(); }
+
+  ngAfterViewChecked(): void {
+    if (this.isSetupActive === this.previousSetupState) return;
+    this.previousSetupState = this.isSetupActive;
+    this.focusedNameInput?.blur();
+    this.focusedNameInput = null;
+    if (this.isSetupActive) {
+      this.focusedNameInput = this.nameInputElements.first?.nativeElement ?? null;
+      this.focusedNameInput?.focus();
+    }
+  }
 
   private init(): void {
     const savedCount = localStorage.getItem('sackn_count');

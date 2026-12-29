@@ -46,7 +46,7 @@
         <div class="name-inputs-container" [attr.data-count]="playerCount">
           @for (name of savedNamesMaster; track $index) {
             @if ($index < playerCount) {
-              <div class="setup-input-wrapper"><span>{{ $index + 1 }}</span><input class="setup-name-input" [(ngModel)]="savedNamesMaster[$index]" [placeholder]="'Spieler ' + ($index + 1)" autocomplete="off"></div>
+              <div class="setup-input-wrapper"><span>{{ $index + 1 }}</span><input #nameInput class="setup-name-input" [(ngModel)]="savedNamesMaster[$index]" [placeholder]="'Spieler ' + ($index + 1)" autocomplete="off"></div>
             }
           }
         </div>
@@ -120,7 +120,16 @@
   <app-branding-footer />
 </main>
 
-<div class="modal-overlay" [class.active]="modal === 'reset'"><div class="modal"><h3>Neues Spiel?</h3><p>Aktuelle Striche gehen verloren.</p><div class="modal-buttons"><button class="btn" (click)="modal = null">Nein</button><button class="btn btn-confirm" (click)="reset()">Ja</button></div></div></div>
+<div class="modal-overlay restart-overlay" [class.active]="modal === 'reset'">
+  <div class="modal restart-modal" role="dialog" aria-modal="true" aria-labelledby="reset-title">
+    <h3 id="reset-title">Neues Spiel</h3>
+    <p>Der aktuelle Stand wird dabei gelöscht.</p>
+    <div class="modal-buttons">
+      <button type="button" class="btn" (click)="modal = null">Abbrechen</button>
+      <button type="button" class="btn btn-restart" (click)="reset()">Neustart</button>
+    </div>
+  </div>
+</div>
 <div class="modal-overlay" [class.active]="modal === 'players'">
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="player-count-title">
     <h3 id="player-count-title">Spielerzahl</h3>

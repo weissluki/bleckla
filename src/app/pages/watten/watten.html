@@ -49,7 +49,7 @@
           @for (team of teamSides; track team; let index = $index) {
             <div class="setup-input-wrapper">
               <span>{{ index + 1 }}</span>
-              <input class="setup-name-input" [class.input-error]="nameError && !nameInputs[team].trim()"
+              <input #nameInput class="setup-name-input" [class.input-error]="nameError && !nameInputs[team].trim()"
                 [(ngModel)]="nameInputs[team]" [placeholder]="'Team ' + (index + 1)" autocomplete="off">
             </div>
           }
@@ -71,8 +71,8 @@
           <button class="special-btn stake-btn" [class.selected]="roundForFour" [attr.aria-pressed]="roundForFour" (click)="toggleFourPointRound()">4)</button>
         </aside>
 
-      <section class="scoreboard" aria-label="Punktestand">
-        <button class="target-score" [attr.aria-label]="'Spielen bis ' + maxPoints" (click)="modal = 'max'">
+      <section class="scoreboard" aria-label="Punktestand" (click)="tapScoreboard($event)">
+        <button class="target-score" [attr.aria-label]="'Spielen bis ' + maxPoints" (click)="$event.stopPropagation(); modal = 'max'">
           <span class="target-half">
             <span class="target-team">{{ teamNames.left }}</span>
             <span class="target-points">{{ maxPoints.toString().slice(0, -1) }}</span>
@@ -86,9 +86,9 @@
           @if (rounds.length === 0) {
             <div class="score-row">
               <button type="button" class="team-field team-left" [class.active]="selectedTeam === 'left'"
-                [attr.aria-label]="'Punkte auswählen für ' + teamNames.left" (click)="tapField('left')"></button>
+                [attr.aria-label]="'Punkte auswählen für ' + teamNames.left" (click)="$event.stopPropagation(); tapField('left')"></button>
               <button type="button" class="team-field team-right" [class.active]="selectedTeam === 'right'"
-                [attr.aria-label]="'Punkte auswählen für ' + teamNames.right" (click)="tapField('right')"></button>
+                [attr.aria-label]="'Punkte auswählen für ' + teamNames.right" (click)="$event.stopPropagation(); tapField('right')"></button>
             </div>
           }
           @for (round of rounds; track round.id) {
@@ -97,7 +97,7 @@
                 [class.active]="selectedTeam === 'left'"
                 [class.empty-score]="round.left === null"
                 [class.negative-score]="round.left !== null && round.left < 0"
-                [attr.aria-label]="'Punkte auswählen für ' + teamNames.left" (click)="tapField('left')">
+                [attr.aria-label]="'Punkte auswählen für ' + teamNames.left" (click)="$event.stopPropagation(); tapField('left')">
                 @if (round.left !== null) {
                   <svg class="handwritten-number" [class.drawing]="round.animate"
                     [attr.viewBox]="'0 0 ' + scoreWidth(round.left) + ' 32'" role="img" [attr.aria-label]="round.left">
@@ -128,7 +128,7 @@
           @if (selectedTeam !== null) {
             <div class="score-row pending-entry">
               <button type="button" class="team-field team-left" [class.active]="selectedTeam === 'left'"
-                [attr.aria-label]="'Punkte auswählen für ' + teamNames.left" (click)="tapField('left')">
+                [attr.aria-label]="'Punkte auswählen für ' + teamNames.left" (click)="$event.stopPropagation(); tapField('left')">
                 @if (selectedTeam === 'left') {
                   <span class="tally-strokes" aria-label="{{ selectedStrokes }} Striche">
                     @for (stroke of strokeSlots; track stroke) {
@@ -138,7 +138,7 @@
                 } @else { – }
               </button>
               <button type="button" class="team-field team-right" [class.active]="selectedTeam === 'right'"
-                [attr.aria-label]="'Punkte auswählen für ' + teamNames.right" (click)="tapField('right')">
+                [attr.aria-label]="'Punkte auswählen für ' + teamNames.right" (click)="$event.stopPropagation(); tapField('right')">
                 @if (selectedTeam === 'right') {
                   <span class="tally-strokes" aria-label="{{ selectedStrokes }} Striche">
                     @for (stroke of strokeSlots; track stroke) {
@@ -162,7 +162,7 @@
             </svg>
           </button>
           <button type="button" class="team-total team-right" [class.active]="selectedTeam === 'right'"
-            [attr.aria-label]="'Punkte auswählen für ' + teamNames.right" (click)="tapField('right')">
+            [attr.aria-label]="'Punkte auswählen für ' + teamNames.right" (click)="$event.stopPropagation(); tapField('right')">
             <svg class="handwritten-number" [class.drawing]="totalAnimations.right"
               [attr.viewBox]="'0 0 ' + scoreWidth(score('right')) + ' 32'" role="img" [attr.aria-label]="score('right')">
               @for (stroke of scoreStrokes(score('right')); track $index; let last = $last) {
@@ -214,13 +214,13 @@
   </div>
 </div>
 
-<div class="modal-overlay" [class.active]="modal === 'reset'">
-  <div class="modal">
-    <h3>Neues Spiel starten?</h3>
-    <p>Der aktuelle Punktestand wird dabei gelöscht.</p>
+<div class="modal-overlay restart-overlay" [class.active]="modal === 'reset'">
+  <div class="modal restart-modal" role="dialog" aria-modal="true" aria-labelledby="reset-title">
+    <h3 id="reset-title">Neues Spiel</h3>
+    <p>Der aktuelle Stand wird dabei gelöscht.</p>
     <div class="modal-buttons">
-      <button class="btn" (click)="modal = null">Abbrechen</button>
-      <button class="btn btn-danger" (click)="reset()">Neustart</button>
+      <button type="button" class="btn" (click)="modal = null">Abbrechen</button>
+      <button type="button" class="btn btn-restart" (click)="reset()">Neustart</button>
     </div>
   </div>
 </div>

@@ -1,3 +1,5 @@
+import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { Schlangateassen } from './schlangateassen';
 
 describe('Schlangateassen', () => {
@@ -53,6 +55,25 @@ describe('Schlangateassen', () => {
     expect(game.modal).toBe('max');
     game.submitMax();
     expect(game.maxPoints).toBe(750);
+  });
+
+  it('focuses the popup input when opened and blurs it when closed', async () => {
+    await TestBed.configureTestingModule({
+      imports: [Schlangateassen],
+      providers: [provideRouter([])]
+    }).compileComponents();
+    const fixture = TestBed.createComponent(Schlangateassen);
+    fixture.detectChanges();
+
+    fixture.componentInstance.openPoints('left');
+    fixture.detectChanges();
+    const input = fixture.nativeElement.querySelector('.modal-overlay.active input') as HTMLInputElement;
+    expect(document.activeElement).toBe(input);
+
+    fixture.componentInstance.modal = null;
+    fixture.detectChanges();
+    expect(document.activeElement).not.toBe(input);
+    fixture.destroy();
   });
 
   it('clamps saved point targets to the allowed range', () => {

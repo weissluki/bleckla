@@ -15,10 +15,9 @@
   background-size:20px 20px;
 }
 
-.legal-header { position:relative; display:flex; flex-shrink:0; align-items:center; justify-content:center; padding:18px 16px 10px; }
-.back-link { position:absolute; top:50%; left:8px; display:inline-flex; width:40px; height:40px; align-items:center; justify-content:center; transform:translateY(-50%); color:#64748b; font-size:1.7rem; text-decoration:none; }
-.back-link:focus-visible { text-decoration:underline; }
-h1 { margin:0; color:var(--accent-color); font-size:clamp(1rem, 5vw, 1.35rem); text-align:left; text-transform:uppercase; }
+.legal-header { display:flex; flex-shrink:0; align-items:center; justify-content:center; padding:10px 12px; border-bottom:2px solid #cbd5e1; background:rgba(247,245,238,.9); }
+h1 { margin:0; font-size:1.05rem; line-height:20px; }
+.menu-link { color:#64748b; font-size:1.05rem; font-weight:bold; text-decoration:none; text-transform:uppercase; white-space:nowrap; }
 
 .legal-content {
   width:100%;

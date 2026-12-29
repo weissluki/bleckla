@@ -1,10 +1,11 @@
-import { Component } from '@angular/core';
+import { AfterViewChecked, Component, ElementRef, QueryList, ViewChildren } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { BrandingFooter } from '../../shared/branding-footer/branding-footer';
 
 type Team = 'left' | 'right';
 type DirectType = 'gute' | 'schlechte';
+type SchlangateassenModal = 'punkte' | 'direct' | 'max' | 'reset' | 'winner' | null;
 
 interface TeamData {
   ticks100: number;
@@ -30,7 +31,7 @@ interface TickMark {
   templateUrl: './schlangateassen.html',
   styleUrl: './schlangateassen.scss',
 })
-export class Schlangateassen {
+export class Schlangateassen implements AfterViewChecked {
   readonly minTargetPoints = 100;
   readonly maxTargetPoints = 5000;
   readonly targetPointPresets = [500, 750, 1000];
@@ -44,14 +45,32 @@ export class Schlangateassen {
   historyStack: Record<Team, TeamData>[] = [];
   tickMarks: TickMark[] = [];
   winnerMessage = '';
-  modal: 'punkte' | 'direct' | 'max' | 'reset' | 'winner' | null = null;
+  modal: SchlangateassenModal = null;
   modalInput = '';
   directInput = '';
   maxInput = 1000;
   inputError = false;
+  @ViewChildren('modalInput') private modalInputs!: QueryList<ElementRef<HTMLInputElement>>;
+
+  private previousModal: SchlangateassenModal = null;
+  private focusedModalInput: HTMLInputElement | null = null;
 
   constructor() {
     this.load();
+  }
+
+  ngAfterViewChecked(): void {
+    if (this.modal === this.previousModal) return;
+    this.previousModal = this.modal;
+    this.focusedModalInput?.blur();
+    this.focusedModalInput = null;
+    if (this.modal === null) return;
+
+    const activeInput = this.modalInputs.find(input =>
+      input.nativeElement.closest('.modal-overlay')?.classList.contains('active') === true
+    );
+    this.focusedModalInput = activeInput?.nativeElement ?? null;
+    this.focusedModalInput?.focus();
   }
 
   private load(): void {
