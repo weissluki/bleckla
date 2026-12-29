@@ -66,6 +66,14 @@ describe('Watten', () => {
 
     expect(fixture.componentInstance.selectedTeam).toBe('right');
     expect(fixture.componentInstance.selectedStrokes).toBe(2);
+
+    const blueTotal = fixture.nativeElement.querySelector('.team-total.team-left') as HTMLButtonElement;
+    blueTotal.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: 50 }));
+    expect(fixture.componentInstance.selectedTeam).toBe('left');
+    expect(fixture.componentInstance.selectedStrokes).toBe(2);
+
+    blueTotal.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: 50 }));
+    expect(fixture.componentInstance.selectedStrokes).toBe(3);
     fixture.destroy();
   });
 

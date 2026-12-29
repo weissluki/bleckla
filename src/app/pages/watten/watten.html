@@ -152,7 +152,7 @@
         </div>
         <div class="score-totals">
           <button type="button" class="team-total team-left" [class.active]="selectedTeam === 'left'"
-            [attr.aria-label]="'Punkte auswählen für ' + teamNames.left" (click)="tapField('left')">
+            [attr.aria-label]="'Punkte auswählen für ' + teamNames.left" (click)="$event.stopPropagation(); tapField('left')">
             <svg class="handwritten-number" [class.drawing]="totalAnimations.left"
               [attr.viewBox]="'0 0 ' + scoreWidth(score('left')) + ' 32'" role="img" [attr.aria-label]="score('left')">
               @for (stroke of scoreStrokes(score('left')); track $index; let last = $last) {
