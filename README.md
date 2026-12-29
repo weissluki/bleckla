@@ -1,6 +1,7 @@
 # Vinschger Bleckl
 
-Angular application with the Vinschger Bleckl menu, Schlångate Assn and Såckn scorekeeping pages.
+Application Vinschger Bleckl.
+Für Schlångate Assn, Såckn und Watten.
 
 ## Voraussetzungen
 
