@@ -10,16 +10,18 @@
     </button>
     @if (showEasterEgg) {
       <div class="easter-egg" role="status">
-        <span class="screen-reader-only">Ein Ei malt heimlich fünf Striche auf den Spielstand.</span>
+        <span class="screen-reader-only">HOI:suachsch eppas?</span>
         <div class="egg-scene" aria-hidden="true">
-          <span class="egg-character">🥚</span>
-          <svg class="egg-tally" viewBox="0 0 58 38">
-            <line class="egg-tally-stroke" x1="5" y1="5" x2="5" y2="33" pathLength="1" />
-            <line class="egg-tally-stroke" x1="16" y1="5" x2="16" y2="33" pathLength="1" />
-            <line class="egg-tally-stroke" x1="27" y1="5" x2="27" y2="33" pathLength="1" />
-            <line class="egg-tally-stroke" x1="38" y1="5" x2="38" y2="33" pathLength="1" />
-            <line class="egg-tally-stroke tally-cross" x1="2" y1="31" x2="42" y2="7" pathLength="1" />
+          <svg class="hoi-writing" viewBox="0 0 80 32">
+            <path class="hoi-stroke" d="M5 3 C5 11 4 21 5 29" pathLength="1" />
+            <path class="hoi-stroke" d="M5 16 C10 15 17 15 22 16" pathLength="1" />
+            <path class="hoi-stroke" d="M22 3 C22 11 22 21 23 29" pathLength="1" />
+            <path class="hoi-stroke" d="M38 4 C32 3 28 8 28 16 C28 24 32 29 38 28 C44 27 47 22 46 15 C46 8 43 4 38 4Z" pathLength="1" />
+            <path class="hoi-stroke" d="M55 4 C61 4 67 4 73 3" pathLength="1" />
+            <path class="hoi-stroke" d="M64 4 C63 12 63 21 64 28" pathLength="1" />
+            <path class="hoi-stroke" d="M56 28 C62 29 68 29 74 28" pathLength="1" />
           </svg>
+          <span class="egg-text">:suachsch eppas?</span>
         </div>
         <button type="button" aria-label="Osterei schließen" (click)="showEasterEgg = false">×</button>
       </div>
