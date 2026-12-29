@@ -33,7 +33,7 @@ interface TickMark {
 export class Schlangateassen {
   readonly minTargetPoints = 100;
   readonly maxTargetPoints = 5000;
-  readonly targetPointPresets = [1000, 750, 500];
+  readonly targetPointPresets = [500, 750, 1000];
   maxPoints = 1000;
   selectedTeam: Team = 'left';
   targetFieldType: DirectType = 'gute';
