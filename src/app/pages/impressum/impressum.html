@@ -11,7 +11,10 @@
     @if (showEasterEgg) {
       <div class="easter-egg" role="status">
         <span aria-hidden="true">🥚</span>
-        <p>Geheimregel: Wer das Ei findet, darf im nächsten Spiel anfangen. Das Ei hat's ausgelost.</p>
+        <div>
+          <strong>Schummel-Ei!</strong>
+          <p>Das Ei behauptet, seine Schale zählt als fünf Striche. Die Hühner fordern Videobeweis.</p>
+        </div>
         <button type="button" aria-label="Osterei schließen" (click)="showEasterEgg = false">×</button>
       </div>
     }
