@@ -36,9 +36,9 @@ header { flex-shrink:0; padding:10px 8px; border-bottom:2px solid #cbd5e1; backg
 .team-field.negative-score { color:var(--accent-color); }
 .pending-entry { background:rgba(255,255,255,.4); }
 .tally-strokes { display:flex; height:25px; align-items:flex-end; justify-content:center; gap:5px; }
-.tally-stroke { height:0; border-left:2px solid var(--left-ink); transition:height .18s ease-out; }
+.tally-stroke { height:0; border-left:2px solid var(--left-ink); }
 .team-field.team-right .tally-stroke { border-color:var(--right-ink); }
-.tally-stroke.drawn { height:22px; }
+.tally-stroke.drawn { height:22px; animation:draw-tally-stroke .25s ease-out both; }
 .score-totals { display:grid; flex-shrink:0; grid-template-columns:1fr 1fr; border-top:1px solid #cbd5e1; }
 .team-total { display:flex; min-width:0; min-height:42px; align-items:center; justify-content:center; padding:5px 2px; border:0; background:transparent; font-size:1.48rem; font-weight:bold; cursor:pointer; }
 .team-total.team-left { color:var(--left-ink); }
@@ -53,6 +53,7 @@ header { flex-shrink:0; padding:10px 8px; border-bottom:2px solid #cbd5e1; backg
 .strike-line.drawing { stroke-dashoffset:1000px; animation:draw-strike .9s ease-out forwards; }
 @keyframes draw-strike { to { stroke-dashoffset:0; } }
 @keyframes draw-score-stroke { to { stroke-dashoffset:0; } }
+@keyframes draw-tally-stroke { from { height:0; } to { height:22px; } }
 .confirm-row { flex-shrink:0; }
 .confirm-btn { width:100%; min-height:42px; padding:7px 16px; border:1px solid var(--accent-color); border-radius:3px; background:var(--accent-color); color:var(--paper-color); font-weight:bold; cursor:pointer; }
 .modal-overlay { position:fixed; inset:0; z-index:100; display:flex; justify-content:center; align-items:flex-start; background:rgba(0,0,0,.4); opacity:0; pointer-events:none; transition:opacity .15s ease; }
@@ -93,5 +94,5 @@ header { flex-shrink:0; padding:10px 8px; border-bottom:2px solid #cbd5e1; backg
   .special-btn { min-height:36px; font-size:.92rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .strike-line.drawing, .handwritten-number.drawing path { animation-duration:1ms; animation-delay:0ms; }
+  .strike-line.drawing, .handwritten-number.drawing path, .tally-stroke.drawn { animation-duration:1ms; animation-delay:0ms; }
 }
